@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Pecahan - Kelas 5 SD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .fraction-visual {
+            transition: all 0.3s ease;
+        }
+        .fraction-part {
+            transition: all 0.3s ease;
+        }
+        .fraction-part.filled {
+            background-color: #3b82f6;
+        }
+        .fraction-part.empty {
+            background-color: #e5e7eb;
+            border: 2px solid #9ca3af;
+        }
+        .pizza-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            position: relative;
+            margin: 0 auto;
+            background-color: #fbbf24;
+            border: 4px solid #d97706;
+            overflow: hidden;
+        }
+        .pizza-slice {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            transform-origin: 100% 100%;
+            transition: all 0.3s ease;
+        }
+        .pizza-slice.filled {
+            background-color: #dc2626;
+        }
+        .pizza-slice.empty {
+            background-color: #fbbf24;
+        }
+        .pizza-slice::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 1px solid #92400e;
+        }
+        .quiz-option {
+            transition: all 0.2s ease;
+        }
+        .quiz-option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .correct {
+            background-color: #10b981 !important;
+            color: white;
+        }
+        .incorrect {
+            background-color: #ef4444 !important;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-100 to-purple-100 min-h-screen font-sans">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-blue-800 mb-2">🧮 Belajar Pecahan</h1>
+            <p class="text-lg text-gray-700">Media Pembelajaran Interaktif - Kelas 5 SD</p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap justify-center mb-8 bg-white rounded-lg shadow-lg p-2">
+            <button onclick="showSection('visual')" id="tab-visual" class="tab-button px-6 py-3 mx-1 mb-2 rounded-lg font-semibold bg-blue-500 text-white">
+                📊 Visualisasi
+            </button>
+            <button onclick="showSection('calculator')" id="tab-calculator" class="tab-button px-6 py-3 mx-1 mb-2 rounded-lg font-semibold bg-gray-200 text-gray-700">
+                🧮 Kalkulator
+            </button>
+            <button onclick="showSection('quiz')" id="tab-quiz" class="tab-button px-6 py-3 mx-1 mb-2 rounded-lg font-semibold bg-gray-200 text-gray-700">
+                🎯 Kuis
+            </button>
+            <button onclick="showSection('games')" id="tab-games" class="tab-button px-6 py-3 mx-1 mb-2 rounded-lg font-semibold bg-gray-200 text-gray-700">
+                🎮 Permainan
+            </button>
+        </div>
+
+        <!-- Visual Section -->
+        <div id="visual-section" class="section">
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-6">
+                <h2 class="text-2xl font-bold text-center mb-6 text-blue-800">Visualisasi Pecahan</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Input Controls -->
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-lg font-semibold mb-2">Pembilang (atas):</label>
+                            <input type="number" id="numerator" value="1" min="0" max="20" 
+                                   class="w-full p-3 border-2 border-blue-300 rounded-lg text-xl text-center">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold mb-2">Penyebut (bawah):</label>
+                            <input type="number" id="denominator" value="4" min="1" max="20" 
+                                   class="w-full p-3 border-2 border-blue-300 rounded-lg text-xl text-center">
+                        </div>
+                        <button onclick="updateVisualization()" 
+                                class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-lg">
+                            Tampilkan Pecahan
+                        </button>
+                    </div>
+
+                    <!-- Visual Display -->
+                    <div class="text-center">
+                        <div class="text-4xl font-bold mb-4 text-blue-800" id="fraction-display">1/4</div>
+                        <div class="mb-6">
+                            <div id="pizza-container" class="pizza-circle">
+                                <!-- Pizza slices will be generated here -->
+                            </div>
+                        </div>
+                        <div class="text-lg text-gray-700 mb-4" id="fraction-explanation">
+                            1 potong dari 4 potong pizza
+                        </div>
+                        <div class="flex justify-center items-center gap-4 text-sm">
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 bg-red-600 rounded"></div>
+                                <span>Bagian yang diambil</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 bg-yellow-400 border border-yellow-600 rounded"></div>
+                                <span>Bagian yang tersisa</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calculator Section -->
+        <div id="calculator-section" class="section hidden">
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-6">
+                <h2 class="text-2xl font-bold text-center mb-6 text-blue-800">Kalkulator Pecahan</h2>
+                
+                <div class="max-w-2xl mx-auto">
+                    <div class="grid md:grid-cols-3 gap-6 items-center mb-6">
+                        <!-- Pecahan 1 -->
+                        <div class="text-center">
+                            <div class="mb-2">
+                                <input type="number" id="num1" value="1" min="0" 
+                                       class="w-20 p-2 border-2 border-blue-300 rounded text-center">
+                            </div>
+                            <div class="border-t-2 border-black mb-2"></div>
+                            <div>
+                                <input type="number" id="den1" value="2" min="1" 
+                                       class="w-20 p-2 border-2 border-blue-300 rounded text-center">
+                            </div>
+                        </div>
+
+                        <!-- Operator -->
+                        <div class="text-center">
+                            <select id="operator" class="p-3 border-2 border-blue-300 rounded-lg text-xl">
+                                <option value="+">+</option>
+                                <option value="-">-</option>
+                                <option value="*">×</option>
+                                <option value="/"">÷</option>
+                            </select>
+                        </div>
+
+                        <!-- Pecahan 2 -->
+                        <div class="text-center">
+                            <div class="mb-2">
+                                <input type="number" id="num2" value="1" min="0" 
+                                       class="w-20 p-2 border-2 border-blue-300 rounded text-center">
+                            </div>
+                            <div class="border-t-2 border-black mb-2"></div>
+                            <div>
+                                <input type="number" id="den2" value="4" min="1" 
+                                       class="w-20 p-2 border-2 border-blue-300 rounded text-center">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mb-6">
+                        <button onclick="calculateFraction()" 
+                                class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-lg">
+                            Hitung
+                        </button>
+                    </div>
+
+                    <div id="calc-result" class="text-center text-2xl font-bold text-green-800 mb-4"></div>
+                    <div id="calc-steps" class="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-500">
+                        <h4 class="font-bold text-blue-800 mb-3">📝 Cara Pengerjaan:</h4>
+                        <div id="step-content" class="text-sm space-y-2"></div>
+                    </div>
+                    <div id="calc-visual" class="mt-6 p-4 bg-yellow-50 rounded-lg border-l-4 border-yellow-500">
+                        <h4 class="font-bold text-yellow-800 mb-3">🍕 Visualisasi dengan Pizza:</h4>
+                        <div id="visual-content" class="flex justify-center gap-8 items-center"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quiz-section" class="section hidden">
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-6">
+                <h2 class="text-2xl font-bold text-center mb-6 text-blue-800">Kuis Pecahan</h2>
+                
+                <div class="max-w-2xl mx-auto">
+                    <div class="text-center mb-6">
+                        <div class="text-lg mb-2">Skor: <span id="score" class="font-bold text-green-600">0</span></div>
+                        <div class="text-sm text-gray-600">Soal ke-<span id="question-number">1</span> dari 5</div>
+                    </div>
+
+                    <div id="quiz-container">
+                        <div class="text-xl mb-6 text-center font-semibold" id="quiz-question"></div>
+                        <div class="grid grid-cols-2 gap-4" id="quiz-options"></div>
+                        <div class="text-center mt-6">
+                            <button onclick="nextQuestion()" id="next-btn" 
+                                    class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-lg hidden">
+                                Soal Berikutnya
+                            </button>
+                            <button onclick="restartQuiz()" id="restart-btn" 
+                                    class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-lg hidden">
+                                Mulai Lagi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Games Section -->
+        <div id="games-section" class="section hidden">
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-6">
+                <h2 class="text-2xl font-bold text-center mb-6 text-blue-800">Permainan Pecahan</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Memory Game -->
+                    <div class="text-center">
+                        <h3 class="text-xl font-bold mb-4">🧠 Memory Pecahan</h3>
+                        <p class="mb-4 text-gray-600">Cocokkan pecahan dengan visualnya!</p>
+                        <div class="grid grid-cols-4 gap-2 mb-4" id="memory-game">
+                            <!-- Memory cards will be generated here -->
+                        </div>
+                        <button onclick="startMemoryGame()" 
+                                class="bg-purple-500 hover:bg-purple-600 text-white font-bold py-2 px-6 rounded-lg">
+                            Mulai Permainan
+                        </button>
+                        <div class="mt-2 text-sm">Pasangan ditemukan: <span id="memory-score">0</span>/4</div>
+                    </div>
+
+                    <!-- Fraction Builder -->
+                    <div class="text-center">
+                        <h3 class="text-xl font-bold mb-4">🏗️ Bangun Pecahan</h3>
+                        <p class="mb-4 text-gray-600">Buat pecahan sesuai target!</p>
+                        <div class="mb-4">
+                            <div class="text-lg mb-2">Target: <span id="target-fraction" class="font-bold text-blue-600">3/4</span></div>
+                            <div class="grid grid-cols-8 gap-1 mb-4" id="builder-grid">
+                                <!-- Builder grid will be generated here -->
+                            </div>
+                            <div class="text-sm text-gray-600">Klik kotak untuk mengisi/mengosongkan</div>
+                        </div>
+                        <button onclick="checkBuilder()" 
+                                class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-6 rounded-lg mr-2">
+                            Periksa
+                        </button>
+                        <button onclick="newBuilderTarget()" 
+                                class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-6 rounded-lg">
+                            Target Baru
+                        </button>
+                        <div id="builder-result" class="mt-2 text-sm"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentQuizQuestion = 0;
+        let quizScore = 0;
+        let quizQuestions = [];
+        let memoryCards = [];
+        let flippedCards = [];
+        let memoryMatches = 0;
+        let builderTarget = {num: 3, den: 4};
+        let builderState = [];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateVisualization();
+            generateQuizQuestions();
+            initializeMemoryGame();
+            initializeBuilder();
+        });
+
+        // Section Navigation
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName + '-section').classList.remove('hidden');
+            
+            // Update tab styles
+            document.querySelectorAll('.tab-button').forEach(tab => {
+                tab.classList.remove('bg-blue-500', 'text-white');
+                tab.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            
+            document.getElementById('tab-' + sectionName).classList.remove('bg-gray-200', 'text-gray-700');
+            document.getElementById('tab-' + sectionName).classList.add('bg-blue-500', 'text-white');
+        }
+
+        // Visualization Functions
+        function updateVisualization() {
+            const numerator = parseInt(document.getElementById('numerator').value) || 0;
+            const denominator = parseInt(document.getElementById('denominator').value) || 1;
+            
+            // Update display
+            document.getElementById('fraction-display').textContent = numerator + '/' + denominator;
+            
+            // Create pizza visualization
+            createPizzaVisualization('pizza-container', numerator, denominator);
+            
+            // Update explanation
+            const explanation = numerator === 1 ? 
+                `${numerator} potong dari ${denominator} potong pizza` :
+                `${numerator} potong dari ${denominator} potong pizza`;
+            document.getElementById('fraction-explanation').textContent = explanation;
+        }
+
+        function createPizzaVisualization(containerId, numerator, denominator) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            if (denominator === 0) return;
+            
+            const anglePerSlice = 360 / denominator;
+            
+            for (let i = 0; i < denominator; i++) {
+                const slice = document.createElement('div');
+                slice.className = `pizza-slice ${i < numerator ? 'filled' : 'empty'}`;
+                
+                const rotation = i * anglePerSlice;
+                
+                // Create SVG for precise pizza slice
+                const svgSlice = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                svgSlice.style.cssText = `
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    transform: rotate(${rotation}deg);
+                `;
+                
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                
+                // Calculate path for pizza slice
+                const centerX = 100;
+                const centerY = 100;
+                const radius = 96;
+                
+                const startAngle = 0;
+                const endAngle = (anglePerSlice * Math.PI) / 180;
+                
+                const x1 = centerX + radius * Math.cos(startAngle);
+                const y1 = centerY + radius * Math.sin(startAngle);
+                const x2 = centerX + radius * Math.cos(endAngle);
+                const y2 = centerY + radius * Math.sin(endAngle);
+                
+                const largeArcFlag = anglePerSlice > 180 ? 1 : 0;
+                
+                const pathData = `M ${centerX} ${centerY} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2} ${y2} Z`;
+                
+                path.setAttribute('d', pathData);
+                path.setAttribute('fill', i < numerator ? '#dc2626' : '#fbbf24');
+                path.setAttribute('stroke', '#92400e');
+                path.setAttribute('stroke-width', '2');
+                
+                svgSlice.setAttribute('viewBox', '0 0 200 200');
+                svgSlice.appendChild(path);
+                container.appendChild(svgSlice);
+            }
+            
+            // Add center dot
+            const center = document.createElement('div');
+            center.style.cssText = `
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 8px;
+                height: 8px;
+                background-color: #92400e;
+                border-radius: 50%;
+                transform: translate(-50%, -50%);
+                z-index: 10;
+            `;
+            container.appendChild(center);
+        }
+
+        // Calculator Functions
+        function gcd(a, b) {
+            return b === 0 ? a : gcd(b, a % b);
+        }
+
+        function simplifyFraction(num, den) {
+            const divisor = gcd(Math.abs(num), Math.abs(den));
+            return {
+                numerator: num / divisor,
+                denominator: den / divisor
+            };
+        }
+
+        function calculateFraction() {
+            const num1 = parseInt(document.getElementById('num1').value) || 0;
+            const den1 = parseInt(document.getElementById('den1').value) || 1;
+            const num2 = parseInt(document.getElementById('num2').value) || 0;
+            const den2 = parseInt(document.getElementById('den2').value) || 1;
+            const operator = document.getElementById('operator').value;
+            
+            let resultNum, resultDen;
+            let steps = [];
+            let visualSteps = [];
+            
+            switch(operator) {
+                case '+':
+                    resultNum = num1 * den2 + num2 * den1;
+                    resultDen = den1 * den2;
+                    steps.push(`<div class="p-2 bg-white rounded">📌 <strong>Langkah 1:</strong> Samakan penyebut kedua pecahan</div>`);
+                    steps.push(`<div class="p-2 bg-white rounded">🔢 <strong>Langkah 2:</strong> ${num1}/${den1} = ${num1}×${den2}/${den1}×${den2} = ${num1*den2}/${den1*den2}</div>`);
+                    steps.push(`<div class="p-2 bg-white rounded">🔢 <strong>Langkah 3:</strong> ${num2}/${den2} = ${num2}×${den1}/${den2}×${den1} = ${num2*den1}/${den2*den1}</div>`);
+                    steps.push(`<div class="p-2 bg-white rounded">➕ <strong>Langkah 4:</strong> Jumlahkan pembilang: ${num1*den2} + ${num2*den1} = ${resultNum}</div>`);
+                    steps.push(`<div class="p-2 bg-white rounded">✅ <strong>Hasil:</strong> ${resultNum}/${resultDen}</div>`);
+                    
+                    visualSteps.push(`Pecahan pertama: ${num1}/${den1}`);
+                    visualSteps.push(`Pecahan kedua: ${num2}/${den2}`);
+                    visualSteps.push(`Hasil penjumlahan: ${resultNum}/${resultDen}`);
+                    break;
+                case '-':
+                    resultNum = num1 * den2 - num2 * den1;
+                    resultDen = den1 * den2;
+                    steps.push(`<div class="p-2 bg-white rounded">📌 <strong>Langkah 1:</strong> Samakan penyebut kedua pecahan</div>`);
+                    steps.push(`<div class="p-2 bg-white rounded">🔢 <strong>Langkah 2:</strong> ${num1}/${den1} = ${num1*den2}/${den1*den2}</div>`);
+                    steps.push(`<div class="p-2 bg-white rounded">🔢 <strong>Langkah 3:</strong> ${num2}/${den2} = ${num2*den1}/${den2*den1}</div>`);
+                    steps.push(`<div class="p-2 bg-white rounded">➖ <strong>Langkah 4:</strong> Kurangkan pembilang: ${num1*den2} - ${num2*den1} = ${resultNum}</div>`);
+                    steps.push(`<div class="p-2 bg-white rounded">✅ <strong>Hasil:</strong> ${resultNum}/${resultDen}</div>`);
+                    
+                    visualSteps.push(`Pecahan pertama: ${num1}/${den1}`);
+                    visualSteps.push(`Pecahan kedua: ${num2}/${den2}`);
+                    visualSteps.push(`Hasil pengurangan: ${resultNum}/${resultDen}`);
+                    break;
+                case '*':
+                    resultNum = num1 * num2;
+                    resultDen = den1 * den2;
+                    steps.push(`<div class="p-2 bg-white rounded">📌 <strong>Langkah 1:</strong> Kalikan pembilang dengan pembilang</div>`);
+                    steps.push(`<div class="p-2 bg-white rounded">🔢 <strong>Langkah 2:</strong> ${num1} × ${num2} = ${resultNum}</div>`);
+                    steps.push(`<div class="p-2 bg-white rounded">📌 <strong>Langkah 3:</strong> Kalikan penyebut dengan penyebut</div>`);
+                    steps.push(`<div class="p-2 bg-white rounded">🔢 <strong>Langkah 4:</strong> ${den1} × ${den2} = ${resultDen}</div>`);
+                    steps.push(`<div class="p-2 bg-white rounded">✅ <strong>Hasil:</strong> ${resultNum}/${resultDen}</div>`);
+                    
+                    visualSteps.push(`Pecahan pertama: ${num1}/${den1}`);
+                    visualSteps.push(`Pecahan kedua: ${num2}/${den2}`);
+                    visualSteps.push(`Hasil perkalian: ${resultNum}/${resultDen}`);
+                    break;
+                case '/':
+                    resultNum = num1 * den2;
+                    resultDen = den1 * num2;
+                    steps.push(`<div class="p-2 bg-white rounded">📌 <strong>Langkah 1:</strong> Balik pecahan kedua (kebalikan)</div>`);
+                    steps.push(`<div class="p-2 bg-white rounded">🔄 <strong>Langkah 2:</strong> ${num2}/${den2} menjadi ${den2}/${num2}</div>`);
+                    steps.push(`<div class="p-2 bg-white rounded">✖️ <strong>Langkah 3:</strong> Kalikan dengan pecahan yang sudah dibalik</div>`);
+                    steps.push(`<div class="p-2 bg-white rounded">🔢 <strong>Langkah 4:</strong> ${num1} × ${den2} = ${resultNum}, ${den1} × ${num2} = ${resultDen}</div>`);
+                    steps.push(`<div class="p-2 bg-white rounded">✅ <strong>Hasil:</strong> ${resultNum}/${resultDen}</div>`);
+                    
+                    visualSteps.push(`Pecahan pertama: ${num1}/${den1}`);
+                    visualSteps.push(`Pecahan kedua: ${num2}/${den2}`);
+                    visualSteps.push(`Hasil pembagian: ${resultNum}/${resultDen}`);
+                    break;
+            }
+            
+            const simplified = simplifyFraction(resultNum, resultDen);
+            
+            document.getElementById('calc-result').textContent = 
+                `Hasil: ${resultNum}/${resultDen}` + 
+                (simplified.numerator !== resultNum || simplified.denominator !== resultDen ? 
+                 ` = ${simplified.numerator}/${simplified.denominator}` : '');
+            
+            if (simplified.numerator !== resultNum || simplified.denominator !== resultDen) {
+                steps.push(`<div class="p-2 bg-green-100 rounded border border-green-300">🎯 <strong>Disederhanakan:</strong> ${simplified.numerator}/${simplified.denominator}</div>`);
+            }
+            
+            document.getElementById('step-content').innerHTML = steps.join('');
+            
+            // Create visual representation
+            createCalculatorVisualization(num1, den1, num2, den2, simplified.numerator, simplified.denominator, operator);
+        }
+
+        function createCalculatorVisualization(num1, den1, num2, den2, resultNum, resultDen, operator) {
+            const visualContainer = document.getElementById('visual-content');
+            visualContainer.innerHTML = '';
+            
+            // Create containers for each pizza
+            const pizza1Container = document.createElement('div');
+            pizza1Container.innerHTML = `
+                <div class="text-center">
+                    <div class="text-sm font-semibold mb-2">${num1}/${den1}</div>
+                    <div class="pizza-circle" style="width: 80px; height: 80px;" id="calc-pizza1"></div>
+                </div>
+            `;
+            
+            const operatorDiv = document.createElement('div');
+            operatorDiv.className = 'text-2xl font-bold text-blue-600';
+            operatorDiv.textContent = operator === '*' ? '×' : operator === '/' ? '÷' : operator;
+            
+            const pizza2Container = document.createElement('div');
+            pizza2Container.innerHTML = `
+                <div class="text-center">
+                    <div class="text-sm font-semibold mb-2">${num2}/${den2}</div>
+                    <div class="pizza-circle" style="width: 80px; height: 80px;" id="calc-pizza2"></div>
+                </div>
+            `;
+            
+            const equalsDiv = document.createElement('div');
+            equalsDiv.className = 'text-2xl font-bold text-green-600';
+            equalsDiv.textContent = '=';
+            
+            const resultContainer = document.createElement('div');
+            resultContainer.innerHTML = `
+                <div class="text-center">
+                    <div class="text-sm font-semibold mb-2">${resultNum}/${resultDen}</div>
+                    <div class="pizza-circle" style="width: 80px; height: 80px;" id="calc-result-pizza"></div>
+                </div>
+            `;
+            
+            visualContainer.appendChild(pizza1Container);
+            visualContainer.appendChild(operatorDiv);
+            visualContainer.appendChild(pizza2Container);
+            visualContainer.appendChild(equalsDiv);
+            visualContainer.appendChild(resultContainer);
+            
+            // Create pizza visualizations
+            setTimeout(() => {
+                createPizzaVisualization('calc-pizza1', num1, den1);
+                createPizzaVisualization('calc-pizza2', num2, den2);
+                createPizzaVisualization('calc-result-pizza', resultNum, resultDen);
+            }, 100);
+        }
+
+        // Quiz Functions
+        function generateQuizQuestions() {
+            quizQuestions = [
+                {
+                    question: "Berapa hasil dari 1/2 + 1/4?",
+                    options: ["2/6", "3/4", "2/4", "1/6"],
+                    correct: 1
+                },
+                {
+                    question: "Pecahan mana yang paling besar?",
+                    options: ["1/2", "1/3", "1/4", "1/5"],
+                    correct: 0
+                },
+                {
+                    question: "Berapa hasil dari 3/4 - 1/4?",
+                    options: ["2/4", "4/8", "1/2", "Semua benar"],
+                    correct: 3
+                },
+                {
+                    question: "Jika kamu makan 2/8 pizza, berapa sisa pizzanya?",
+                    options: ["6/8", "3/4", "Kedua jawaban benar", "10/8"],
+                    correct: 2
+                },
+                {
+                    question: "Berapa hasil dari 1/3 × 2/4?",
+                    options: ["2/12", "1/6", "3/7", "Jawaban A dan B benar"],
+                    correct: 3
+                }
+            ];
+            
+            currentQuizQuestion = 0;
+            quizScore = 0;
+            showQuizQuestion();
+        }
+
+        function showQuizQuestion() {
+            if (currentQuizQuestion >= quizQuestions.length) {
+                showQuizResult();
+                return;
+            }
+            
+            const question = quizQuestions[currentQuizQuestion];
+            document.getElementById('quiz-question').textContent = question.question;
+            document.getElementById('question-number').textContent = currentQuizQuestion + 1;
+            
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'quiz-option p-4 bg-gray-100 hover:bg-gray-200 rounded-lg font-semibold';
+                button.textContent = option;
+                button.onclick = () => selectAnswer(index);
+                optionsContainer.appendChild(button);
+            });
+            
+            document.getElementById('next-btn').classList.add('hidden');
+        }
+
+        function selectAnswer(selectedIndex) {
+            const question = quizQuestions[currentQuizQuestion];
+            const options = document.querySelectorAll('.quiz-option');
+            
+            options.forEach((option, index) => {
+                option.onclick = null; // Disable further clicks
+                if (index === question.correct) {
+                    option.classList.add('correct');
+                } else if (index === selectedIndex && index !== question.correct) {
+                    option.classList.add('incorrect');
+                }
+            });
+            
+            if (selectedIndex === question.correct) {
+                quizScore++;
+                document.getElementById('score').textContent = quizScore;
+            }
+            
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuizQuestion++;
+            showQuizQuestion();
+        }
+
+        function showQuizResult() {
+            const percentage = (quizScore / quizQuestions.length) * 100;
+            let message = '';
+            
+            if (percentage >= 80) {
+                message = '🎉 Luar biasa! Kamu sangat memahami pecahan!';
+            } else if (percentage >= 60) {
+                message = '👍 Bagus! Terus berlatih ya!';
+            } else {
+                message = '💪 Jangan menyerah! Coba lagi untuk hasil yang lebih baik!';
+            }
+            
+            document.getElementById('quiz-question').innerHTML = 
+                `<div class="text-center">
+                    <div class="text-2xl mb-4">${message}</div>
+                    <div class="text-xl">Skor Akhir: ${quizScore}/${quizQuestions.length} (${percentage.toFixed(0)}%)</div>
+                </div>`;
+            
+            document.getElementById('quiz-options').innerHTML = '';
+            document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('restart-btn').classList.remove('hidden');
+        }
+
+        function restartQuiz() {
+            document.getElementById('restart-btn').classList.add('hidden');
+            generateQuizQuestions();
+        }
+
+        // Memory Game Functions
+        function initializeMemoryGame() {
+            const fractions = [
+                {text: '1/2', visual: '●○'},
+                {text: '1/3', visual: '●○○'},
+                {text: '2/3', visual: '●●○'},
+                {text: '3/4', visual: '●●●○'}
+            ];
+            
+            memoryCards = [];
+            fractions.forEach(fraction => {
+                memoryCards.push({type: 'text', content: fraction.text, match: fraction.text});
+                memoryCards.push({type: 'visual', content: fraction.visual, match: fraction.text});
+            });
+            
+            startMemoryGame();
+        }
+
+        function startMemoryGame() {
+            // Shuffle cards
+            for (let i = memoryCards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [memoryCards[i], memoryCards[j]] = [memoryCards[j], memoryCards[i]];
+            }
+            
+            const container = document.getElementById('memory-game');
+            container.innerHTML = '';
+            flippedCards = [];
+            memoryMatches = 0;
+            document.getElementById('memory-score').textContent = '0';
+            
+            memoryCards.forEach((card, index) => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'memory-card bg-blue-500 text-white p-4 rounded-lg cursor-pointer text-center font-bold h-16 flex items-center justify-center';
+                cardElement.textContent = '?';
+                cardElement.onclick = () => flipCard(index, cardElement);
+                container.appendChild(cardElement);
+            });
+        }
+
+        function flipCard(index, element) {
+            if (flippedCards.length >= 2 || flippedCards.includes(index)) return;
+            
+            element.textContent = memoryCards[index].content;
+            element.classList.add('bg-white', 'text-black');
+            element.classList.remove('bg-blue-500', 'text-white');
+            flippedCards.push(index);
+            
+            if (flippedCards.length === 2) {
+                setTimeout(checkMemoryMatch, 1000);
+            }
+        }
+
+        function checkMemoryMatch() {
+            const [first, second] = flippedCards;
+            const firstCard = memoryCards[first];
+            const secondCard = memoryCards[second];
+            
+            if (firstCard.match === secondCard.match) {
+                // Match found
+                memoryMatches++;
+                document.getElementById('memory-score').textContent = memoryMatches;
+                
+                if (memoryMatches === 4) {
+                    setTimeout(() => alert('🎉 Selamat! Kamu berhasil mencocokkan semua pasangan!'), 500);
+                }
+            } else {
+                // No match, flip back
+                const cards = document.querySelectorAll('.memory-card');
+                [first, second].forEach(index => {
+                    cards[index].textContent = '?';
+                    cards[index].classList.remove('bg-white', 'text-black');
+                    cards[index].classList.add('bg-blue-500', 'text-white');
+                });
+            }
+            
+            flippedCards = [];
+        }
+
+        // Builder Game Functions
+        function initializeBuilder() {
+            newBuilderTarget();
+        }
+
+        function newBuilderTarget() {
+            const denominators = [4, 6, 8];
+            const den = denominators[Math.floor(Math.random() * denominators.length)];
+            const num = Math.floor(Math.random() * den) + 1;
+            
+            builderTarget = {num, den};
+            document.getElementById('target-fraction').textContent = `${num}/${den}`;
+            
+            builderState = new Array(den).fill(false);
+            updateBuilderGrid();
+            document.getElementById('builder-result').textContent = '';
+        }
+
+        function updateBuilderGrid() {
+            const container = document.getElementById('builder-grid');
+            container.innerHTML = '';
+            
+            builderState.forEach((filled, index) => {
+                const cell = document.createElement('div');
+                cell.className = `builder-cell w-8 h-8 border-2 border-gray-400 cursor-pointer ${filled ? 'bg-blue-500' : 'bg-white'}`;
+                cell.onclick = () => toggleBuilderCell(index);
+                container.appendChild(cell);
+            });
+        }
+
+        function toggleBuilderCell(index) {
+            builderState[index] = !builderState[index];
+            updateBuilderGrid();
+        }
+
+        function checkBuilder() {
+            const filledCount = builderState.filter(cell => cell).length;
+            const resultElement = document.getElementById('builder-result');
+            
+            if (filledCount === builderTarget.num) {
+                resultElement.textContent = '🎉 Benar! Pecahan yang kamu buat sesuai target!';
+                resultElement.className = 'mt-2 text-sm text-green-600 font-bold';
+            } else {
+                resultElement.textContent = `❌ Belum tepat. Kamu membuat ${filledCount}/${builderTarget.den}, target adalah ${builderTarget.num}/${builderTarget.den}`;
+                resultElement.className = 'mt-2 text-sm text-red-600 font-bold';
+            }
+        }
+
+        // Event listeners for real-time updates
+        document.getElementById('numerator').addEventListener('input', updateVisualization);
+        document.getElementById('denominator').addEventListener('input', updateVisualization);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98aab52d126cca88',t:'MTc1OTgxMTg5My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
