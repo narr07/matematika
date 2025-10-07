@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Matematika Interaktif</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+            border-color: #667eea;
+        }
+
+        .menu-card h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .menu-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .content-area {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            display: none;
+            margin-bottom: 20px;
+        }
+
+        .content-area.active {
+            display: block;
+        }
+
+        .back-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            transition: background 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #5a67d8;
+        }
+
+        .exercise-container {
+            background: #f8f9ff;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 5px solid #667eea;
+        }
+
+        .input-group {
+            margin: 15px 0;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            max-width: 300px;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #48bb78;
+        }
+
+        .btn-success:hover {
+            background: #38a169;
+        }
+
+        .btn-danger {
+            background: #f56565;
+        }
+
+        .btn-danger:hover {
+            background: #e53e3e;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .result.success {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 2px solid #48bb78;
+        }
+
+        .result.error {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 2px solid #f56565;
+        }
+
+        .result.info {
+            background: #bee3f8;
+            color: #2a4365;
+            border: 2px solid #4299e1;
+        }
+
+        .number-display {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9ff;
+            border-radius: 12px;
+            border: 2px dashed #667eea;
+        }
+
+        .place-value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .place-value-item {
+            text-align: center;
+            padding: 15px;
+            background: #e2e8f0;
+            border-radius: 8px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .place-value-item.highlight {
+            background: #667eea;
+            color: white;
+            border-color: #5a67d8;
+        }
+
+        .fraction-display {
+            display: inline-block;
+            text-align: center;
+            margin: 10px;
+            font-size: 1.5rem;
+        }
+
+        .fraction-numerator {
+            border-bottom: 2px solid #333;
+            padding-bottom: 5px;
+        }
+
+        .fraction-denominator {
+            padding-top: 5px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #48bb78, #38a169);
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+
+        .quiz-container {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .quiz-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-option {
+            padding: 15px;
+            background: #f8f9ff;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-option:hover {
+            border-color: #667eea;
+            background: #e2e8f0;
+        }
+
+        .quiz-option.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .place-value-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Media Pembelajaran Matematika</h1>
+            <p>Belajar Bilangan Cacah, Pecahan, dan Desimal dengan Menyenangkan!</p>
+        </div>
+
+        <!-- Menu Utama -->
+        <div id="mainMenu" class="menu-grid">
+            <div class="menu-card" onclick="showContent('bilangan-cacah')">
+                <h3>🔢 Bilangan Cacah</h3>
+                <p>Pelajari bilangan cacah sampai 1.000.000, nilai tempat, perbandingan, dan operasi hitung dasar.</p>
+            </div>
+            
+            <div class="menu-card" onclick="showContent('pecahan')">
+                <h3>🍕 Pecahan</h3>
+                <p>Memahami pecahan, pecahan campuran, dan operasi penjumlahan, pengurangan, perkalian, pembagian.</p>
+            </div>
+            
+            <div class="menu-card" onclick="showContent('desimal')">
+                <h3>📊 Bilangan Desimal</h3>
+                <p>Belajar bilangan desimal, konversi dari pecahan, dan perbandingan bilangan desimal.</p>
+            </div>
+            
+            <div class="menu-card" onclick="showContent('uang')">
+                <h3>💰 Masalah Uang</h3>
+                <p>Menyelesaikan masalah sehari-hari yang berkaitan dengan uang dan perhitungan.</p>
+            </div>
+            
+            <div class="menu-card" onclick="showContent('kpk-fpb')">
+                <h3>🔄 KPK dan FPB</h3>
+                <p>Memahami konsep Kelipatan Persekutuan Kecil dan Faktor Persekutuan Besar.</p>
+            </div>
+            
+            <div class="menu-card" onclick="showContent('kuis')">
+                <h3>🎯 Kuis Interaktif</h3>
+                <p>Uji pemahaman dengan kuis interaktif dari semua materi yang telah dipelajari.</p>
+            </div>
+        </div>
+
+        <!-- Konten Bilangan Cacah -->
+        <div id="bilangan-cacah" class="content-area">
+            <button class="back-btn" onclick="showMainMenu()">← Kembali ke Menu</button>
+            <h2>🔢 Bilangan Cacah</h2>
+            
+            <div class="exercise-container">
+                <h3>📍 Nilai Tempat</h3>
+                <div class="input-group">
+                    <label>Masukkan bilangan (maksimal 1.000.000):</label>
+                    <input type="number" id="numberInput" placeholder="Contoh: 123456" max="1000000">
+                    <button class="btn" onclick="analyzeNumber()">Analisis Bilangan</button>
+                </div>
+                
+                <div id="numberAnalysis"></div>
+            </div>
+
+            <div class="exercise-container">
+                <h3>⚖️ Perbandingan Bilangan</h3>
+                <div class="input-group">
+                    <label>Bilangan Pertama:</label>
+                    <input type="number" id="compareNum1" placeholder="Masukkan bilangan">
+                </div>
+                <div class="input-group">
+                    <label>Bilangan Kedua:</label>
+                    <input type="number" id="compareNum2" placeholder="Masukkan bilangan">
+                    <button class="btn" onclick="compareNumbers()">Bandingkan</button>
+                </div>
+                <div id="comparisonResult"></div>
+            </div>
+
+            <div class="exercise-container">
+                <h3>🧮 Operasi Hitung</h3>
+                <div class="input-group">
+                    <label>Bilangan Pertama:</label>
+                    <input type="number" id="calcNum1" placeholder="Masukkan bilangan" max="100000">
+                </div>
+                <div class="input-group">
+                    <label>Operasi:</label>
+                    <select id="operation">
+                        <option value="+">Penjumlahan (+)</option>
+                        <option value="-">Pengurangan (-)</option>
+                        <option value="*">Perkalian (×)</option>
+                        <option value="/">Pembagian (÷)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Bilangan Kedua:</label>
+                    <input type="number" id="calcNum2" placeholder="Masukkan bilangan" max="100000">
+                    <button class="btn" onclick="calculate()">Hitung</button>
+                </div>
+                <div id="calculationResult"></div>
+            </div>
+        </div>
+
+        <!-- Konten Pecahan -->
+        <div id="pecahan" class="content-area">
+            <button class="back-btn" onclick="showMainMenu()">← Kembali ke Menu</button>
+            <h2>🍕 Pecahan</h2>
+            
+            <div class="exercise-container">
+                <h3>🔄 Perbandingan Pecahan</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <label>Pecahan Pertama:</label>
+                        <input type="number" id="frac1Num" placeholder="Pembilang" style="width: 80px;">
+                        <span>/</span>
+                        <input type="number" id="frac1Den" placeholder="Penyebut" style="width: 80px;">
+                    </div>
+                    <div>
+                        <label>Pecahan Kedua:</label>
+                        <input type="number" id="frac2Num" placeholder="Pembilang" style="width: 80px;">
+                        <span>/</span>
+                        <input type="number" id="frac2Den" placeholder="Penyebut" style="width: 80px;">
+                    </div>
+                </div>
+                <button class="btn" onclick="compareFractions()">Bandingkan Pecahan</button>
+                <div id="fractionComparison"></div>
+            </div>
+
+            <div class="exercise-container">
+                <h3>➕ Operasi Pecahan</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <label>Pecahan Pertama:</label>
+                        <input type="number" id="fracOp1Num" placeholder="Pembilang" style="width: 80px;">
+                        <span>/</span>
+                        <input type="number" id="fracOp1Den" placeholder="Penyebut" style="width: 80px;">
+                    </div>
+                    <div>
+                        <label>Pecahan Kedua:</label>
+                        <input type="number" id="fracOp2Num" placeholder="Pembilang" style="width: 80px;">
+                        <span>/</span>
+                        <input type="number" id="fracOp2Den" placeholder="Penyebut" style="width: 80px;">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Operasi:</label>
+                    <select id="fractionOperation">
+                        <option value="+">Penjumlahan (+)</option>
+                        <option value="-">Pengurangan (-)</option>
+                        <option value="*">Perkalian (×)</option>
+                        <option value="/">Pembagian (÷)</option>
+                    </select>
+                    <button class="btn" onclick="calculateFractions()">Hitung</button>
+                </div>
+                <div id="fractionResult"></div>
+            </div>
+
+            <div class="exercise-container">
+                <h3>🔄 Konversi ke Desimal</h3>
+                <div class="input-group">
+                    <label>Pecahan:</label>
+                    <input type="number" id="convNum" placeholder="Pembilang" style="width: 100px;">
+                    <span>/</span>
+                    <input type="number" id="convDen" placeholder="Penyebut" style="width: 100px;">
+                    <button class="btn" onclick="convertToDecimal()">Konversi</button>
+                </div>
+                <div id="conversionResult"></div>
+            </div>
+        </div>
+
+        <!-- Konten Desimal -->
+        <div id="desimal" class="content-area">
+            <button class="back-btn" onclick="showMainMenu()">← Kembali ke Menu</button>
+            <h2>📊 Bilangan Desimal</h2>
+            
+            <div class="exercise-container">
+                <h3>⚖️ Perbandingan Desimal</h3>
+                <div class="input-group">
+                    <label>Bilangan Desimal Pertama:</label>
+                    <input type="number" id="decimal1" step="0.1" placeholder="Contoh: 3.5">
+                </div>
+                <div class="input-group">
+                    <label>Bilangan Desimal Kedua:</label>
+                    <input type="number" id="decimal2" step="0.1" placeholder="Contoh: 2.8">
+                    <button class="btn" onclick="compareDecimals()">Bandingkan</button>
+                </div>
+                <div id="decimalComparison"></div>
+            </div>
+
+            <div class="exercise-container">
+                <h3>📋 Mengurutkan Desimal</h3>
+                <div class="input-group">
+                    <label>Masukkan bilangan desimal (pisahkan dengan koma):</label>
+                    <input type="text" id="decimalList" placeholder="Contoh: 3.5, 2.1, 4.8, 1.9">
+                    <button class="btn" onclick="sortDecimals()">Urutkan</button>
+                </div>
+                <div id="sortResult"></div>
+            </div>
+        </div>
+
+        <!-- Konten Uang -->
+        <div id="uang" class="content-area">
+            <button class="back-btn" onclick="showMainMenu()">← Kembali ke Menu</button>
+            <h2>💰 Masalah Uang</h2>
+            
+            <div class="exercise-container">
+                <h3>🛒 Simulasi Belanja</h3>
+                <div class="input-group">
+                    <label>Uang yang dimiliki (Rp):</label>
+                    <input type="number" id="money" placeholder="Contoh: 50000">
+                </div>
+                <div class="input-group">
+                    <label>Harga barang yang ingin dibeli (Rp):</label>
+                    <input type="number" id="price" placeholder="Contoh: 35000">
+                    <button class="btn" onclick="calculateMoney()">Hitung</button>
+                </div>
+                <div id="moneyResult"></div>
+            </div>
+
+            <div class="exercise-container">
+                <h3>💵 Konversi Pecahan Uang</h3>
+                <div class="input-group">
+                    <label>Jumlah uang (Rp):</label>
+                    <input type="number" id="moneyAmount" placeholder="Contoh: 125000">
+                    <button class="btn" onclick="breakdownMoney()">Uraikan Pecahan Uang</button>
+                </div>
+                <div id="moneyBreakdown"></div>
+            </div>
+        </div>
+
+        <!-- Konten KPK dan FPB -->
+        <div id="kpk-fpb" class="content-area">
+            <button class="back-btn" onclick="showMainMenu()">← Kembali ke Menu</button>
+            <h2>🔄 KPK dan FPB</h2>
+            
+            <div class="exercise-container">
+                <h3>🔢 Hitung KPK dan FPB</h3>
+                <div class="input-group">
+                    <label>Bilangan Pertama:</label>
+                    <input type="number" id="kpkNum1" placeholder="Masukkan bilangan">
+                </div>
+                <div class="input-group">
+                    <label>Bilangan Kedua:</label>
+                    <input type="number" id="kpkNum2" placeholder="Masukkan bilangan">
+                    <button class="btn" onclick="calculateKPKFPB()">Hitung KPK dan FPB</button>
+                </div>
+                <div id="kpkfpbResult"></div>
+            </div>
+
+            <div class="exercise-container">
+                <h3>📝 Contoh Soal KPK dan FPB</h3>
+                <div class="quiz-container">
+                    <div class="quiz-question" id="kpkfpbQuestion">
+                        Andi les piano setiap 4 hari sekali, sedangkan Budi les piano setiap 6 hari sekali. 
+                        Jika mereka les piano bersama-sama pada tanggal 1 Januari, kapan mereka akan les piano bersama-sama lagi?
+                    </div>
+                    <button class="btn" onclick="solveKPKProblem()">Lihat Penyelesaian</button>
+                    <div id="kpkProblemSolution"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Konten Kuis -->
+        <div id="kuis" class="content-area">
+            <button class="back-btn" onclick="showMainMenu()">← Kembali ke Menu</button>
+            <h2>🎯 Kuis Interaktif</h2>
+            
+            <div class="score-display">
+                Skor: <span id="score">0</span> / <span id="totalQuestions">0</span>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            
+            <div class="quiz-container">
+                <div class="quiz-question" id="quizQuestion">Klik "Mulai Kuis" untuk memulai!</div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div style="text-align: center;">
+                    <button class="btn" id="startQuizBtn" onclick="startQuiz()">Mulai Kuis</button>
+                    <button class="btn" id="nextQuestionBtn" onclick="nextQuestion()" style="display: none;">Soal Berikutnya</button>
+                    <button class="btn btn-success" id="restartQuizBtn" onclick="restartQuiz()" style="display: none;">Ulangi Kuis</button>
+                </div>
+                <div id="quizResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+        let selectedAnswer = null;
+        
+        const quizQuestions = [
+            {
+                question: "Berapakah nilai tempat angka 7 dalam bilangan 47.382?",
+                options: ["7", "70", "700", "7.000"],
+                correct: 3,
+                explanation: "Angka 7 berada di posisi ribuan, sehingga nilainya adalah 7.000"
+            },
+            {
+                question: "Manakah yang lebih besar: 3/4 atau 2/3?",
+                options: ["3/4", "2/3", "Sama besar", "Tidak dapat ditentukan"],
+                correct: 0,
+                explanation: "3/4 = 0.75 dan 2/3 = 0.67, jadi 3/4 lebih besar"
+            },
+            {
+                question: "Hasil dari 2.5 + 1.3 adalah...",
+                options: ["3.8", "3.7", "4.8", "2.8"],
+                correct: 0,
+                explanation: "2.5 + 1.3 = 3.8"
+            },
+            {
+                question: "KPK dari 12 dan 18 adalah...",
+                options: ["6", "36", "54", "72"],
+                correct: 1,
+                explanation: "Kelipatan 12: 12, 24, 36, 48... Kelipatan 18: 18, 36, 54... KPK = 36"
+            },
+            {
+                question: "Jika kamu memiliki Rp 75.000 dan membeli barang seharga Rp 48.500, berapa kembaliannya?",
+                options: ["Rp 26.500", "Rp 27.500", "Rp 25.500", "Rp 28.500"],
+                correct: 0,
+                explanation: "75.000 - 48.500 = 26.500"
+            }
+        ];
+
+        function showContent(contentId) {
+            // Hide main menu
+            document.getElementById('mainMenu').style.display = 'none';
+            
+            // Hide all content areas
+            const contentAreas = document.querySelectorAll('.content-area');
+            contentAreas.forEach(area => area.classList.remove('active'));
+            
+            // Show selected content
+            document.getElementById(contentId).classList.add('active');
+        }
+
+        function showMainMenu() {
+            // Show main menu
+            document.getElementById('mainMenu').style.display = 'grid';
+            
+            // Hide all content areas
+            const contentAreas = document.querySelectorAll('.content-area');
+            contentAreas.forEach(area => area.classList.remove('active'));
+        }
+
+        function analyzeNumber() {
+            const number = parseInt(document.getElementById('numberInput').value);
+            const analysisDiv = document.getElementById('numberAnalysis');
+            
+            if (!number || number < 0 || number > 1000000) {
+                analysisDiv.innerHTML = '<div class="result error">Masukkan bilangan yang valid (0-1.000.000)</div>';
+                return;
+            }
+            
+            const numberStr = number.toString();
+            const places = ['Satuan', 'Puluhan', 'Ratusan', 'Ribuan', 'Puluh Ribu', 'Ratus Ribu', 'Jutaan'];
+            
+            let html = `<div class="number-display">${number.toLocaleString('id-ID')}</div>`;
+            html += '<div class="place-value-grid">';
+            
+            for (let i = numberStr.length - 1; i >= 0; i--) {
+                const digit = numberStr[numberStr.length - 1 - i];
+                const place = places[i];
+                const value = digit * Math.pow(10, i);
+                
+                html += `
+                    <div class="place-value-item ${digit !== '0' ? 'highlight' : ''}">
+                        <div style="font-size: 1.5rem; font-weight: bold;">${digit}</div>
+                        <div style="font-size: 0.8rem;">${place}</div>
+                        <div style="font-size: 0.9rem;">${value.toLocaleString('id-ID')}</div>
+                    </div>
+                `;
+            }
+            
+            html += '</div>';
+            html += `<div class="result info">
+                <strong>Analisis:</strong><br>
+                Bilangan ${number.toLocaleString('id-ID')} terdiri dari ${numberStr.length} digit.<br>
+                Dalam bentuk uraian: ${analyzeNumberComposition(number)}
+            </div>`;
+            
+            analysisDiv.innerHTML = html;
+        }
+
+        function analyzeNumberComposition(number) {
+            const numberStr = number.toString();
+            const places = ['', 'puluh', 'ratus', 'ribu', 'puluh ribu', 'ratus ribu', 'juta'];
+            let composition = [];
+            
+            for (let i = 0; i < numberStr.length; i++) {
+                const digit = parseInt(numberStr[numberStr.length - 1 - i]);
+                if (digit !== 0) {
+                    const value = digit * Math.pow(10, i);
+                    composition.unshift(value.toLocaleString('id-ID'));
+                }
+            }
+            
+            return composition.join(' + ');
+        }
+
+        function compareNumbers() {
+            const num1 = parseInt(document.getElementById('compareNum1').value);
+            const num2 = parseInt(document.getElementById('compareNum2').value);
+            const resultDiv = document.getElementById('comparisonResult');
+            
+            if (isNaN(num1) || isNaN(num2)) {
+                resultDiv.innerHTML = '<div class="result error">Masukkan kedua bilangan dengan benar</div>';
+                return;
+            }
+            
+            let comparison, symbol;
+            if (num1 > num2) {
+                comparison = `${num1.toLocaleString('id-ID')} lebih besar dari ${num2.toLocaleString('id-ID')}`;
+                symbol = '>';
+            } else if (num1 < num2) {
+                comparison = `${num1.toLocaleString('id-ID')} lebih kecil dari ${num2.toLocaleString('id-ID')}`;
+                symbol = '<';
+            } else {
+                comparison = `${num1.toLocaleString('id-ID')} sama dengan ${num2.toLocaleString('id-ID')}`;
+                symbol = '=';
+            }
+            
+            resultDiv.innerHTML = `
+                <div class="result success">
+                    <div style="font-size: 1.5rem; text-align: center; margin-bottom: 10px;">
+                        ${num1.toLocaleString('id-ID')} ${symbol} ${num2.toLocaleString('id-ID')}
+                    </div>
+                    <div>${comparison}</div>
+                </div>
+            `;
+        }
+
+        function calculate() {
+            const num1 = parseInt(document.getElementById('calcNum1').value);
+            const num2 = parseInt(document.getElementById('calcNum2').value);
+            const operation = document.getElementById('operation').value;
+            const resultDiv = document.getElementById('calculationResult');
+            
+            if (isNaN(num1) || isNaN(num2)) {
+                resultDiv.innerHTML = '<div class="result error">Masukkan kedua bilangan dengan benar</div>';
+                return;
+            }
+            
+            if (num1 > 100000 || num2 > 100000) {
+                resultDiv.innerHTML = '<div class="result error">Bilangan tidak boleh lebih dari 100.000</div>';
+                return;
+            }
+            
+            let result, operationName;
+            switch (operation) {
+                case '+':
+                    result = num1 + num2;
+                    operationName = 'Penjumlahan';
+                    break;
+                case '-':
+                    result = num1 - num2;
+                    operationName = 'Pengurangan';
+                    break;
+                case '*':
+                    result = num1 * num2;
+                    operationName = 'Perkalian';
+                    break;
+                case '/':
+                    if (num2 === 0) {
+                        resultDiv.innerHTML = '<div class="result error">Tidak dapat membagi dengan nol</div>';
+                        return;
+                    }
+                    result = num1 / num2;
+                    operationName = 'Pembagian';
+                    break;
+            }
+            
+            const operationSymbol = operation === '*' ? '×' : operation === '/' ? '÷' : operation;
+            
+            resultDiv.innerHTML = `
+                <div class="result success">
+                    <div style="font-size: 1.5rem; text-align: center; margin-bottom: 10px;">
+                        ${num1.toLocaleString('id-ID')} ${operationSymbol} ${num2.toLocaleString('id-ID')} = ${result.toLocaleString('id-ID')}
+                    </div>
+                    <div><strong>${operationName}:</strong> ${result.toLocaleString('id-ID')}</div>
+                </div>
+            `;
+        }
+
+        function gcd(a, b) {
+            while (b !== 0) {
+                let temp = b;
+                b = a % b;
+                a = temp;
+            }
+            return a;
+        }
+
+        function lcm(a, b) {
+            return (a * b) / gcd(a, b);
+        }
+
+        function simplifyFraction(num, den) {
+            const divisor = gcd(Math.abs(num), Math.abs(den));
+            return [num / divisor, den / divisor];
+        }
+
+        function compareFractions() {
+            const num1 = parseInt(document.getElementById('frac1Num').value);
+            const den1 = parseInt(document.getElementById('frac1Den').value);
+            const num2 = parseInt(document.getElementById('frac2Num').value);
+            const den2 = parseInt(document.getElementById('frac2Den').value);
+            const resultDiv = document.getElementById('fractionComparison');
+            
+            if (isNaN(num1) || isNaN(den1) || isNaN(num2) || isNaN(den2) || den1 === 0 || den2 === 0) {
+                resultDiv.innerHTML = '<div class="result error">Masukkan pecahan dengan benar (penyebut tidak boleh nol)</div>';
+                return;
+            }
+            
+            const decimal1 = num1 / den1;
+            const decimal2 = num2 / den2;
+            
+            let comparison, symbol;
+            if (decimal1 > decimal2) {
+                comparison = `${num1}/${den1} lebih besar dari ${num2}/${den2}`;
+                symbol = '>';
+            } else if (decimal1 < decimal2) {
+                comparison = `${num1}/${den1} lebih kecil dari ${num2}/${den2}`;
+                symbol = '<';
+            } else {
+                comparison = `${num1}/${den1} sama dengan ${num2}/${den2}`;
+                symbol = '=';
+            }
+            
+            resultDiv.innerHTML = `
+                <div class="result success">
+                    <div style="font-size: 1.5rem; text-align: center; margin-bottom: 10px;">
+                        <span class="fraction-display">
+                            <div class="fraction-numerator">${num1}</div>
+                            <div class="fraction-denominator">${den1}</div>
+                        </span>
+                        ${symbol}
+                        <span class="fraction-display">
+                            <div class="fraction-numerator">${num2}</div>
+                            <div class="fraction-denominator">${den2}</div>
+                        </span>
+                    </div>
+                    <div>${comparison}</div>
+                    <div style="margin-top: 10px;">
+                        <small>Dalam desimal: ${decimal1.toFixed(3)} ${symbol} ${decimal2.toFixed(3)}</small>
+                    </div>
+                </div>
+            `;
+        }
+
+        function calculateFractions() {
+            const num1 = parseInt(document.getElementById('fracOp1Num').value);
+            const den1 = parseInt(document.getElementById('fracOp1Den').value);
+            const num2 = parseInt(document.getElementById('fracOp2Num').value);
+            const den2 = parseInt(document.getElementById('fracOp2Den').value);
+            const operation = document.getElementById('fractionOperation').value;
+            const resultDiv = document.getElementById('fractionResult');
+            
+            if (isNaN(num1) || isNaN(den1) || isNaN(num2) || isNaN(den2) || den1 === 0 || den2 === 0) {
+                resultDiv.innerHTML = '<div class="result error">Masukkan pecahan dengan benar (penyebut tidak boleh nol)</div>';
+                return;
+            }
+            
+            let resultNum, resultDen, operationName;
+            
+            switch (operation) {
+                case '+':
+                    resultNum = num1 * den2 + num2 * den1;
+                    resultDen = den1 * den2;
+                    operationName = 'Penjumlahan';
+                    break;
+                case '-':
+                    resultNum = num1 * den2 - num2 * den1;
+                    resultDen = den1 * den2;
+                    operationName = 'Pengurangan';
+                    break;
+                case '*':
+                    resultNum = num1 * num2;
+                    resultDen = den1 * den2;
+                    operationName = 'Perkalian';
+                    break;
+                case '/':
+                    if (num2 === 0) {
+                        resultDiv.innerHTML = '<div class="result error">Tidak dapat membagi dengan pecahan yang pembilangnya nol</div>';
+                        return;
+                    }
+                    resultNum = num1 * den2;
+                    resultDen = den1 * num2;
+                    operationName = 'Pembagian';
+                    break;
+            }
+            
+            const [simplifiedNum, simplifiedDen] = simplifyFraction(resultNum, resultDen);
+            const operationSymbol = operation === '*' ? '×' : operation === '/' ? '÷' : operation;
+            
+            let resultDisplay = '';
+            if (simplifiedNum !== resultNum || simplifiedDen !== resultDen) {
+                resultDisplay = `
+                    <div>Hasil: ${resultNum}/${resultDen}</div>
+                    <div>Disederhanakan: <strong>${simplifiedNum}/${simplifiedDen}</strong></div>
+                `;
+            } else {
+                resultDisplay = `<div>Hasil: <strong>${resultNum}/${resultDen}</strong></div>`;
+            }
+            
+            resultDiv.innerHTML = `
+                <div class="result success">
+                    <div style="font-size: 1.2rem; text-align: center; margin-bottom: 15px;">
+                        <span class="fraction-display">
+                            <div class="fraction-numerator">${num1}</div>
+                            <div class="fraction-denominator">${den1}</div>
+                        </span>
+                        ${operationSymbol}
+                        <span class="fraction-display">
+                            <div class="fraction-numerator">${num2}</div>
+                            <div class="fraction-denominator">${den2}</div>
+                        </span>
+                        =
+                        <span class="fraction-display">
+                            <div class="fraction-numerator">${simplifiedNum}</div>
+                            <div class="fraction-denominator">${simplifiedDen}</div>
+                        </span>
+                    </div>
+                    <div><strong>${operationName}:</strong></div>
+                    ${resultDisplay}
+                    <div style="margin-top: 10px;">
+                        <small>Dalam desimal: ${(simplifiedNum / simplifiedDen).toFixed(3)}</small>
+                    </div>
+                </div>
+            `;
+        }
+
+        function convertToDecimal() {
+            const num = parseInt(document.getElementById('convNum').value);
+            const den = parseInt(document.getElementById('convDen').value);
+            const resultDiv = document.getElementById('conversionResult');
+            
+            if (isNaN(num) || isNaN(den) || den === 0) {
+                resultDiv.innerHTML = '<div class="result error">Masukkan pecahan dengan benar (penyebut tidak boleh nol)</div>';
+                return;
+            }
+            
+            const decimal = num / den;
+            const [simplifiedNum, simplifiedDen] = simplifyFraction(num, den);
+            
+            resultDiv.innerHTML = `
+                <div class="result success">
+                    <div style="font-size: 1.5rem; text-align: center; margin-bottom: 10px;">
+                        <span class="fraction-display">
+                            <div class="fraction-numerator">${simplifiedNum}</div>
+                            <div class="fraction-denominator">${simplifiedDen}</div>
+                        </span>
+                        = ${decimal.toFixed(3)}
+                    </div>
+                    <div><strong>Konversi:</strong> ${simplifiedNum} ÷ ${simplifiedDen} = ${decimal.toFixed(3)}</div>
+                </div>
+            `;
+        }
+
+        function compareDecimals() {
+            const dec1 = parseFloat(document.getElementById('decimal1').value);
+            const dec2 = parseFloat(document.getElementById('decimal2').value);
+            const resultDiv = document.getElementById('decimalComparison');
+            
+            if (isNaN(dec1) || isNaN(dec2)) {
+                resultDiv.innerHTML = '<div class="result error">Masukkan kedua bilangan desimal dengan benar</div>';
+                return;
+            }
+            
+            let comparison, symbol;
+            if (dec1 > dec2) {
+                comparison = `${dec1} lebih besar dari ${dec2}`;
+                symbol = '>';
+            } else if (dec1 < dec2) {
+                comparison = `${dec1} lebih kecil dari ${dec2}`;
+                symbol = '<';
+            } else {
+                comparison = `${dec1} sama dengan ${dec2}`;
+                symbol = '=';
+            }
+            
+            resultDiv.innerHTML = `
+                <div class="result success">
+                    <div style="font-size: 1.5rem; text-align: center; margin-bottom: 10px;">
+                        ${dec1} ${symbol} ${dec2}
+                    </div>
+                    <div>${comparison}</div>
+                </div>
+            `;
+        }
+
+        function sortDecimals() {
+            const input = document.getElementById('decimalList').value;
+            const resultDiv = document.getElementById('sortResult');
+            
+            if (!input.trim()) {
+                resultDiv.innerHTML = '<div class="result error">Masukkan bilangan desimal</div>';
+                return;
+            }
+            
+            try {
+                const numbers = input.split(',').map(num => parseFloat(num.trim())).filter(num => !isNaN(num));
+                
+                if (numbers.length === 0) {
+                    resultDiv.innerHTML = '<div class="result error">Tidak ada bilangan desimal yang valid</div>';
+                    return;
+                }
+                
+                const ascending = [...numbers].sort((a, b) => a - b);
+                const descending = [...numbers].sort((a, b) => b - a);
+                
+                resultDiv.innerHTML = `
+                    <div class="result success">
+                        <div><strong>Bilangan asli:</strong> ${numbers.join(', ')}</div>
+                        <div><strong>Urutan naik:</strong> ${ascending.join(' < ')}</div>
+                        <div><strong>Urutan turun:</strong> ${descending.join(' > ')}</div>
+                    </div>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = '<div class="result error">Format input tidak valid</div>';
+            }
+        }
+
+        function calculateMoney() {
+            const money = parseInt(document.getElementById('money').value);
+            const price = parseInt(document.getElementById('price').value);
+            const resultDiv = document.getElementById('moneyResult');
+            
+            if (isNaN(money) || isNaN(price) || money < 0 || price < 0) {
+                resultDiv.innerHTML = '<div class="result error">Masukkan jumlah uang dan harga yang valid</div>';
+                return;
+            }
+            
+            if (money >= price) {
+                const change = money - price;
+                resultDiv.innerHTML = `
+                    <div class="result success">
+                        <div><strong>💰 Uang yang dimiliki:</strong> Rp ${money.toLocaleString('id-ID')}</div>
+                        <div><strong>🛒 Harga barang:</strong> Rp ${price.toLocaleString('id-ID')}</div>
+                        <div><strong>💵 Kembalian:</strong> Rp ${change.toLocaleString('id-ID')}</div>
+                        <div style="margin-top: 10px; color: #22543d;">✅ Uang cukup untuk membeli barang ini!</div>
+                    </div>
+                `;
+            } else {
+                const shortage = price - money;
+                resultDiv.innerHTML = `
+                    <div class="result error">
+                        <div><strong>💰 Uang yang dimiliki:</strong> Rp ${money.toLocaleString('id-ID')}</div>
+                        <div><strong>🛒 Harga barang:</strong> Rp ${price.toLocaleString('id-ID')}</div>
+                        <div><strong>❌ Kekurangan:</strong> Rp ${shortage.toLocaleString('id-ID')}</div>
+                        <div style="margin-top: 10px;">Uang tidak cukup untuk membeli barang ini!</div>
+                    </div>
+                `;
+            }
+        }
+
+        function breakdownMoney() {
+            const amount = parseInt(document.getElementById('moneyAmount').value);
+            const resultDiv = document.getElementById('moneyBreakdown');
+            
+            if (isNaN(amount) || amount < 0) {
+                resultDiv.innerHTML = '<div class="result error">Masukkan jumlah uang yang valid</div>';
+                return;
+            }
+            
+            const denominations = [100000, 50000, 20000, 10000, 5000, 2000, 1000, 500, 200, 100];
+            const denominationNames = ['Rp 100.000', 'Rp 50.000', 'Rp 20.000', 'Rp 10.000', 'Rp 5.000', 'Rp 2.000', 'Rp 1.000', 'Rp 500', 'Rp 200', 'Rp 100'];
+            
+            let remaining = amount;
+            let breakdown = [];
+            
+            for (let i = 0; i < denominations.length; i++) {
+                const count = Math.floor(remaining / denominations[i]);
+                if (count > 0) {
+                    breakdown.push(`${count} lembar ${denominationNames[i]}`);
+                    remaining -= count * denominations[i];
+                }
+            }
+            
+            if (breakdown.length === 0) {
+                breakdown.push('Tidak ada pecahan uang yang sesuai');
+            }
+            
+            resultDiv.innerHTML = `
+                <div class="result info">
+                    <div><strong>💵 Jumlah uang:</strong> Rp ${amount.toLocaleString('id-ID')}</div>
+                    <div><strong>📋 Uraian pecahan uang:</strong></div>
+                    <ul style="margin: 10px 0; padding-left: 20px;">
+                        ${breakdown.map(item => `<li>${item}</li>`).join('')}
+                    </ul>
+                    ${remaining > 0 ? `<div style="color: #e53e3e;"><strong>Sisa:</strong> Rp ${remaining}</div>` : ''}
+                </div>
+            `;
+        }
+
+        function calculateKPKFPB() {
+            const num1 = parseInt(document.getElementById('kpkNum1').value);
+            const num2 = parseInt(document.getElementById('kpkNum2').value);
+            const resultDiv = document.getElementById('kpkfpbResult');
+            
+            if (isNaN(num1) || isNaN(num2) || num1 <= 0 || num2 <= 0) {
+                resultDiv.innerHTML = '<div class="result error">Masukkan dua bilangan positif yang valid</div>';
+                return;
+            }
+            
+            const fpb = gcd(num1, num2);
+            const kpk = lcm(num1, num2);
+            
+            // Find factors
+            function getFactors(n) {
+                let factors = [];
+                for (let i = 1; i <= n; i++) {
+                    if (n % i === 0) {
+                        factors.push(i);
+                    }
+                }
+                return factors;
+            }
+            
+            // Find multiples (first 10)
+            function getMultiples(n, count = 10) {
+                let multiples = [];
+                for (let i = 1; i <= count; i++) {
+                    multiples.push(n * i);
+                }
+                return multiples;
+            }
+            
+            const factors1 = getFactors(num1);
+            const factors2 = getFactors(num2);
+            const multiples1 = getMultiples(num1);
+            const multiples2 = getMultiples(num2);
+            
+            resultDiv.innerHTML = `
+                <div class="result success">
+                    <div style="font-size: 1.2rem; margin-bottom: 15px;">
+                        <strong>Hasil untuk ${num1} dan ${num2}:</strong>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                        <div>
+                            <strong>🔢 FPB (Faktor Persekutuan Besar):</strong> ${fpb}
+                        </div>
+                        <div>
+                            <strong>🔄 KPK (Kelipatan Persekutuan Kecil):</strong> ${kpk}
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <strong>📊 Analisis:</strong>
+                        <div>Faktor ${num1}: ${factors1.join(', ')}</div>
+                        <div>Faktor ${num2}: ${factors2.join(', ')}</div>
+                        <div style="margin-top: 10px;">
+                            <div>Kelipatan ${num1}: ${multiples1.slice(0, 8).join(', ')}...</div>
+                            <div>Kelipatan ${num2}: ${multiples2.slice(0, 8).join(', ')}...</div>
+                        </div>
+                    </div>
+                    <div style="background: #f8f9ff; padding: 15px; border-radius: 8px; border-left: 4px solid #667eea;">
+                        <strong>💡 Rumus:</strong> KPK × FPB = ${num1} × ${num2}<br>
+                        Verifikasi: ${kpk} × ${fpb} = ${kpk * fpb} = ${num1 * num2} ✓
+                    </div>
+                </div>
+            `;
+        }
+
+        function solveKPKProblem() {
+            const resultDiv = document.getElementById('kpkProblemSolution');
+            
+            const kpk = lcm(4, 6);
+            
+            resultDiv.innerHTML = `
+                <div class="result info">
+                    <div><strong>🔍 Penyelesaian:</strong></div>
+                    <div style="margin: 15px 0;">
+                        <div>• Andi les piano setiap <strong>4 hari</strong> sekali</div>
+                        <div>• Budi les piano setiap <strong>6 hari</strong> sekali</div>
+                        <div>• Mereka les bersama pada tanggal <strong>1 Januari</strong></div>
+                    </div>
+                    <div style="margin: 15px 0;">
+                        <strong>📝 Langkah penyelesaian:</strong>
+                        <div>1. Cari KPK dari 4 dan 6</div>
+                        <div>2. Kelipatan 4: 4, 8, <span style="color: #667eea; font-weight: bold;">12</span>, 16, 20, 24...</div>
+                        <div>3. Kelipatan 6: 6, <span style="color: #667eea; font-weight: bold;">12</span>, 18, 24, 30...</div>
+                        <div>4. KPK(4, 6) = <strong>${kpk}</strong></div>
+                    </div>
+                    <div style="background: #c6f6d5; padding: 15px; border-radius: 8px; border-left: 4px solid #48bb78;">
+                        <strong>✅ Jawaban:</strong> Mereka akan les piano bersama-sama lagi setelah <strong>${kpk} hari</strong>, yaitu pada tanggal <strong>13 Januari</strong>.
+                    </div>
+                </div>
+            `;
+        }
+
+        function startQuiz() {
+            currentQuizIndex = 0;
+            quizScore = 0;
+            selectedAnswer = null;
+            
+            document.getElementById('startQuizBtn').style.display = 'none';
+            document.getElementById('restartQuizBtn').style.display = 'none';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('totalQuestions').textContent = quizQuestions.length;
+            
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if (currentQuizIndex >= quizQuestions.length) {
+                endQuiz();
+                return;
+            }
+            
+            const question = quizQuestions[currentQuizIndex];
+            document.getElementById('quizQuestion').textContent = `Soal ${currentQuizIndex + 1}: ${question.question}`;
+            
+            const optionsDiv = document.getElementById('quizOptions');
+            optionsDiv.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'quiz-option';
+                optionDiv.textContent = option;
+                optionDiv.onclick = () => selectAnswer(index, optionDiv);
+                optionsDiv.appendChild(optionDiv);
+            });
+            
+            document.getElementById('nextQuestionBtn').style.display = 'none';
+            document.getElementById('quizResult').innerHTML = '';
+            selectedAnswer = null;
+            
+            // Update progress
+            const progress = ((currentQuizIndex) / quizQuestions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function selectAnswer(answerIndex, optionElement) {
+            // Remove previous selections
+            document.querySelectorAll('.quiz-option').forEach(opt => opt.classList.remove('selected'));
+            
+            // Mark current selection
+            optionElement.classList.add('selected');
+            selectedAnswer = answerIndex;
+            
+            // Check answer
+            const question = quizQuestions[currentQuizIndex];
+            const isCorrect = answerIndex === question.correct;
+            
+            if (isCorrect) {
+                quizScore++;
+                document.getElementById('score').textContent = quizScore;
+            }
+            
+            // Show result
+            const resultDiv = document.getElementById('quizResult');
+            resultDiv.innerHTML = `
+                <div class="result ${isCorrect ? 'success' : 'error'}">
+                    <div><strong>${isCorrect ? '✅ Benar!' : '❌ Salah!'}</strong></div>
+                    <div style="margin-top: 10px;"><strong>Penjelasan:</strong> ${question.explanation}</div>
+                </div>
+            `;
+            
+            // Show next button
+            document.getElementById('nextQuestionBtn').style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            currentQuizIndex++;
+            showQuestion();
+        }
+
+        function endQuiz() {
+            const percentage = Math.round((quizScore / quizQuestions.length) * 100);
+            let grade, message;
+            
+            if (percentage >= 80) {
+                grade = 'Sangat Baik';
+                message = 'Luar biasa! Kamu menguasai materi dengan sangat baik! 🌟';
+            } else if (percentage >= 60) {
+                grade = 'Baik';
+                message = 'Bagus! Kamu sudah memahami sebagian besar materi. 👍';
+            } else if (percentage >= 40) {
+                grade = 'Cukup';
+                message = 'Tidak buruk, tapi masih perlu belajar lebih giat lagi. 📚';
+            } else {
+                grade = 'Perlu Belajar Lagi';
+                message = 'Jangan menyerah! Coba pelajari materi lagi dan ulangi kuis. 💪';
+            }
+            
+            document.getElementById('quizQuestion').innerHTML = `
+                <div style="text-align: center;">
+                    <h3>🎉 Kuis Selesai!</h3>
+                    <div style="font-size: 2rem; margin: 20px 0; color: #667eea;">
+                        ${quizScore} / ${quizQuestions.length}
+                    </div>
+                    <div style="font-size: 1.5rem; margin: 10px 0;">
+                        Nilai: ${percentage}%
+                    </div>
+                    <div style="font-size: 1.2rem; font-weight: bold; color: #333; margin: 10px 0;">
+                        ${grade}
+                    </div>
+                    <div style="margin: 20px 0; color: #666;">
+                        ${message}
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('quizOptions').innerHTML = '';
+            document.getElementById('nextQuestionBtn').style.display = 'none';
+            document.getElementById('restartQuizBtn').style.display = 'inline-block';
+            document.getElementById('quizResult').innerHTML = '';
+            
+            // Complete progress
+            document.getElementById('progressFill').style.width = '100%';
+        }
+
+        function restartQuiz() {
+            document.getElementById('quizQuestion').textContent = 'Klik "Mulai Kuis" untuk memulai!';
+            document.getElementById('quizOptions').innerHTML = '';
+            document.getElementById('quizResult').innerHTML = '';
+            document.getElementById('startQuizBtn').style.display = 'inline-block';
+            document.getElementById('nextQuestionBtn').style.display = 'none';
+            document.getElementById('restartQuizBtn').style.display = 'none';
+            document.getElementById('progressFill').style.width = '0%';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('totalQuestions').textContent = '0';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            showMainMenu();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98aaca2097db1c0e',t:'MTc1OTgxMjc1MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
