@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Bangun Ruang & Datar</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .shape-button {
+            transition: all 0.3s ease;
+        }
+        .shape-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .formula-card {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+        #canvas-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .highlight-part {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+    </style>
+</head>
+<body class="min-h-full bg-gradient-to-br from-blue-50 to-indigo-100 font-sans">
+    <div class="container mx-auto px-4 py-6">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">📐 Media Pembelajaran Geometri</h1>
+            <p class="text-lg text-gray-600">Pelajari bangun ruang dan bangun datar secara interaktif</p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-6">
+            <!-- Shape Selection Panel -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-4">🎯 Pilih Bangun</h2>
+                    
+                    <!-- 3D Shapes -->
+                    <div class="mb-6">
+                        <h3 class="text-lg font-medium text-gray-700 mb-3">Bangun Ruang (3D)</h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="selectShape('cube')" class="shape-button bg-gradient-to-r from-red-400 to-red-600 text-white p-3 rounded-lg text-sm font-medium">
+                                🧊 Kubus
+                            </button>
+                            <button onclick="selectShape('sphere')" class="shape-button bg-gradient-to-r from-blue-400 to-blue-600 text-white p-3 rounded-lg text-sm font-medium">
+                                ⚽ Bola
+                            </button>
+                            <button onclick="selectShape('cylinder')" class="shape-button bg-gradient-to-r from-green-400 to-green-600 text-white p-3 rounded-lg text-sm font-medium">
+                                🥫 Tabung
+                            </button>
+                            <button onclick="selectShape('cone')" class="shape-button bg-gradient-to-r from-yellow-400 to-yellow-600 text-white p-3 rounded-lg text-sm font-medium">
+                                🍦 Kerucut
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2D Shapes -->
+                    <div>
+                        <h3 class="text-lg font-medium text-gray-700 mb-3">Bangun Datar (2D)</h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="selectShape('square')" class="shape-button bg-gradient-to-r from-purple-400 to-purple-600 text-white p-3 rounded-lg text-sm font-medium">
+                                ⬜ Persegi
+                            </button>
+                            <button onclick="selectShape('circle')" class="shape-button bg-gradient-to-r from-pink-400 to-pink-600 text-white p-3 rounded-lg text-sm font-medium">
+                                ⭕ Lingkaran
+                            </button>
+                            <button onclick="selectShape('triangle')" class="shape-button bg-gradient-to-r from-indigo-400 to-indigo-600 text-white p-3 rounded-lg text-sm font-medium">
+                                🔺 Segitiga
+                            </button>
+                            <button onclick="selectShape('rectangle')" class="shape-button bg-gradient-to-r from-teal-400 to-teal-600 text-white p-3 rounded-lg text-sm font-medium">
+                                ▭ Persegi Panjang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Controls -->
+                <div class="bg-white rounded-xl shadow-lg p-6 mt-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">🎮 Kontrol Interaktif</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Ukuran</label>
+                            <input type="range" id="sizeSlider" min="0.5" max="2" step="0.1" value="1" 
+                                   class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Rotasi</label>
+                            <input type="range" id="rotationSlider" min="0" max="360" step="1" value="0" 
+                                   class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                        </div>
+                        <button onclick="highlightParts()" class="w-full bg-gradient-to-r from-orange-400 to-orange-600 text-white py-2 px-4 rounded-lg font-medium hover:from-orange-500 hover:to-orange-700 transition-all">
+                            ✨ Sorot Bagian
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3D Visualization -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white p-4">
+                        <h2 class="text-xl font-semibold">🎨 Visualisasi 3D</h2>
+                        <p class="text-sm opacity-90">Klik dan drag untuk memutar</p>
+                    </div>
+                    <div id="canvas-container" class="relative" style="height: 400px;">
+                        <canvas id="threejs-canvas" class="w-full h-full"></canvas>
+                        <div id="loading" class="absolute inset-0 flex items-center justify-center text-white text-lg">
+                            Memuat visualisasi...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shape Info -->
+                <div class="bg-white rounded-xl shadow-lg p-6 mt-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">📋 Informasi Bangun</h3>
+                    <div id="shape-info" class="text-gray-600">
+                        Pilih bangun untuk melihat informasi detail
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formula Panel -->
+            <div class="lg:col-span-1">
+                <div class="formula-card rounded-xl shadow-lg p-6 border border-gray-200">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-4">📐 Rumus & Perhitungan</h2>
+                    <div id="formula-content" class="space-y-4">
+                        <div class="text-center text-gray-500 py-8">
+                            <div class="text-6xl mb-4">🤔</div>
+                            <p>Pilih bangun untuk melihat rumus</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calculator -->
+                <div class="bg-white rounded-xl shadow-lg p-6 mt-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">🧮 Kalkulator</h3>
+                    <div id="calculator" class="space-y-3">
+                        <p class="text-gray-500 text-sm">Pilih bangun untuk menggunakan kalkulator</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let scene, camera, renderer, currentShape, animationId;
+        let isMouseDown = false, mouseX = 0, mouseY = 0;
+        let targetRotationX = 0, targetRotationY = 0;
+        let currentRotationX = 0, currentRotationY = 0;
+
+        // Shape data
+        const shapeData = {
+            cube: {
+                name: "Kubus",
+                type: "3D",
+                info: "Bangun ruang dengan 6 sisi yang sama besar, 12 rusuk, dan 8 titik sudut",
+                formulas: {
+                    volume: "V = s³",
+                    surface: "L = 6s²"
+                },
+                inputs: ["sisi (s)"]
+            },
+            sphere: {
+                name: "Bola",
+                type: "3D", 
+                info: "Bangun ruang berbentuk bulat sempurna dengan jarak yang sama dari pusat ke permukaan",
+                formulas: {
+                    volume: "V = (4/3)πr³",
+                    surface: "L = 4πr²"
+                },
+                inputs: ["jari-jari (r)"]
+            },
+            cylinder: {
+                name: "Tabung",
+                type: "3D",
+                info: "Bangun ruang dengan alas dan tutup berbentuk lingkaran serta selimut berbentuk persegi panjang",
+                formulas: {
+                    volume: "V = πr²t",
+                    surface: "L = 2πr(r + t)"
+                },
+                inputs: ["jari-jari (r)", "tinggi (t)"]
+            },
+            cone: {
+                name: "Kerucut",
+                type: "3D",
+                info: "Bangun ruang dengan alas berbentuk lingkaran dan puncak berupa titik",
+                formulas: {
+                    volume: "V = (1/3)πr²t",
+                    surface: "L = πr(r + s)"
+                },
+                inputs: ["jari-jari (r)", "tinggi (t)", "garis pelukis (s)"]
+            },
+            square: {
+                name: "Persegi",
+                type: "2D",
+                info: "Bangun datar dengan 4 sisi sama panjang dan 4 sudut siku-siku",
+                formulas: {
+                    area: "L = s²",
+                    perimeter: "K = 4s"
+                },
+                inputs: ["sisi (s)"]
+            },
+            circle: {
+                name: "Lingkaran",
+                type: "2D",
+                info: "Bangun datar berbentuk bulat dengan jarak yang sama dari pusat ke tepi",
+                formulas: {
+                    area: "L = πr²",
+                    perimeter: "K = 2πr"
+                },
+                inputs: ["jari-jari (r)"]
+            },
+            triangle: {
+                name: "Segitiga",
+                type: "2D",
+                info: "Bangun datar dengan 3 sisi dan 3 sudut",
+                formulas: {
+                    area: "L = (1/2) × a × t",
+                    perimeter: "K = a + b + c"
+                },
+                inputs: ["alas (a)", "tinggi (t)", "sisi b", "sisi c"]
+            },
+            rectangle: {
+                name: "Persegi Panjang",
+                type: "2D",
+                info: "Bangun datar dengan 4 sisi, sisi berhadapan sama panjang dan 4 sudut siku-siku",
+                formulas: {
+                    area: "L = p × l",
+                    perimeter: "K = 2(p + l)"
+                },
+                inputs: ["panjang (p)", "lebar (l)"]
+            }
+        };
+
+        function initThreeJS() {
+            const container = document.getElementById('canvas-container');
+            const canvas = document.getElementById('threejs-canvas');
+            
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x667eea);
+            
+            camera = new THREE.PerspectiveCamera(75, container.offsetWidth / container.offsetHeight, 0.1, 1000);
+            camera.position.z = 5;
+            
+            renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+            renderer.setSize(container.offsetWidth, container.offsetHeight);
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            
+            // Initialize raycaster and mouse for clicking
+            raycaster = new THREE.Raycaster();
+            mouse = new THREE.Vector2();
+            
+            // Lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+            scene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            directionalLight.position.set(10, 10, 5);
+            directionalLight.castShadow = true;
+            scene.add(directionalLight);
+            
+            // Mouse controls
+            canvas.addEventListener('mousedown', onMouseDown);
+            canvas.addEventListener('mousemove', onMouseMove);
+            canvas.addEventListener('mouseup', onMouseUp);
+            canvas.addEventListener('wheel', onWheel);
+            canvas.addEventListener('click', onCanvasClick);
+            
+            // Touch controls
+            canvas.addEventListener('touchstart', onTouchStart);
+            canvas.addEventListener('touchmove', onTouchMove);
+            canvas.addEventListener('touchend', onTouchEnd);
+            
+            // Sliders
+            document.getElementById('sizeSlider').addEventListener('input', updateSize);
+            document.getElementById('rotationSlider').addEventListener('input', updateRotation);
+            
+            document.getElementById('loading').style.display = 'none';
+            animate();
+        }
+
+        // Handle canvas clicks for part selection
+        function onCanvasClick(event) {
+            const canvas = document.getElementById('threejs-canvas');
+            const rect = canvas.getBoundingClientRect();
+            
+            // Calculate mouse position in normalized device coordinates
+            mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+            mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+            
+            // Update the picking ray with the camera and mouse position
+            raycaster.setFromCamera(mouse, camera);
+            
+            // Calculate objects intersecting the picking ray
+            const intersects = raycaster.intersectObjects(clickableParts);
+            
+            if (intersects.length > 0) {
+                const clickedPart = intersects[0].object;
+                highlightClickedPart(clickedPart);
+                showPartInfo(clickedPart);
+            }
+        }
+
+        // Highlight clicked part
+        function highlightClickedPart(part) {
+            // Reset all parts to original state
+            clickableParts.forEach(p => {
+                p.material.opacity = 0.3;
+                p.material.emissive = new THREE.Color(0x000000);
+            });
+            
+            // Highlight clicked part
+            part.material.opacity = 0.7;
+            part.material.emissive = new THREE.Color(0x444444);
+            
+            // Auto-reset after 3 seconds
+            setTimeout(() => {
+                if (part.material) {
+                    part.material.opacity = 0.3;
+                    part.material.emissive = new THREE.Color(0x000000);
+                }
+            }, 3000);
+        }
+
+        // Show part information
+        function showPartInfo(part) {
+            const partName = part.userData.name;
+            const partType = part.userData.type;
+            const isEdge = part.userData.isEdge;
+            
+            // Create info popup
+            const infoDiv = document.createElement('div');
+            infoDiv.className = 'fixed top-4 right-4 bg-white border-2 border-blue-500 rounded-lg p-4 shadow-lg z-50 max-w-xs';
+            
+            let typeLabel = '';
+            let icon = '';
+            if (partType === 'face') {
+                typeLabel = 'Sisi/Bidang';
+                icon = '🔷';
+            } else if (partType === 'edge') {
+                typeLabel = 'Rusuk/Sisi';
+                icon = '📏';
+            } else if (partType === 'part') {
+                typeLabel = 'Bagian';
+                icon = '🧩';
+            } else {
+                typeLabel = 'Bentuk';
+                icon = '⭐';
+            }
+            
+            infoDiv.innerHTML = `
+                <div class="flex items-center justify-between mb-2">
+                    <h4 class="font-bold text-gray-800">${icon} Bagian Dipilih</h4>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-gray-500 hover:text-gray-700">✕</button>
+                </div>
+                <p class="text-sm text-gray-600 mb-2"><strong>Nama:</strong> ${partName}</p>
+                <p class="text-sm text-gray-600 mb-2"><strong>Jenis:</strong> ${typeLabel}</p>
+                ${isEdge ? '<p class="text-xs text-orange-600 mb-2">🔸 Ini adalah rusuk/sisi yang dapat diukur panjangnya</p>' : ''}
+                <div class="mt-3 text-xs text-blue-600">
+                    💡 Klik bagian lain untuk mempelajari lebih lanjut!
+                </div>
+            `;
+            
+            // Remove existing info popup
+            const existingInfo = document.querySelector('.fixed.top-4.right-4');
+            if (existingInfo) {
+                existingInfo.remove();
+            }
+            
+            document.body.appendChild(infoDiv);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (infoDiv.parentElement) {
+                    infoDiv.remove();
+                }
+            }, 5000);
+        }
+
+        let shapeGroup, clickableParts = [];
+        let raycaster, mouse;
+
+        function selectShape(shapeType) {
+            // Clear previous shape
+            if (shapeGroup) {
+                scene.remove(shapeGroup);
+            }
+            clickableParts = [];
+            
+            // Create new shape group
+            shapeGroup = new THREE.Group();
+            let geometry, wireframeMaterial, faceMaterials = [];
+            
+            // Wireframe material
+            wireframeMaterial = new THREE.LineBasicMaterial({ 
+                color: 0xffffff, 
+                linewidth: 2,
+                transparent: true,
+                opacity: 0.8
+            });
+            
+            switch(shapeType) {
+                case 'cube':
+                    geometry = new THREE.BoxGeometry(2, 2, 2);
+                    // Create wireframe
+                    const wireframe = new THREE.WireframeGeometry(geometry);
+                    const wireframeMesh = new THREE.LineSegments(wireframe, wireframeMaterial);
+                    shapeGroup.add(wireframeMesh);
+                    
+                    // Create clickable faces
+                    createCubeFaces(shapeGroup);
+                    break;
+                    
+                case 'sphere':
+                    geometry = new THREE.SphereGeometry(1.5, 16, 16);
+                    const sphereWireframe = new THREE.WireframeGeometry(geometry);
+                    const sphereWireframeMesh = new THREE.LineSegments(sphereWireframe, wireframeMaterial);
+                    shapeGroup.add(sphereWireframeMesh);
+                    
+                    // Create clickable hemisphere parts
+                    createSphereParts(shapeGroup);
+                    break;
+                    
+                case 'cylinder':
+                    geometry = new THREE.CylinderGeometry(1, 1, 2, 16);
+                    const cylinderWireframe = new THREE.WireframeGeometry(geometry);
+                    const cylinderWireframeMesh = new THREE.LineSegments(cylinderWireframe, wireframeMaterial);
+                    shapeGroup.add(cylinderWireframeMesh);
+                    
+                    // Create clickable cylinder parts
+                    createCylinderParts(shapeGroup);
+                    break;
+                    
+                case 'cone':
+                    geometry = new THREE.ConeGeometry(1, 2, 16);
+                    const coneWireframe = new THREE.WireframeGeometry(geometry);
+                    const coneWireframeMesh = new THREE.LineSegments(coneWireframe, wireframeMaterial);
+                    shapeGroup.add(coneWireframeMesh);
+                    
+                    // Create clickable cone parts
+                    createConeParts(shapeGroup);
+                    break;
+                    
+                case 'square':
+                    geometry = new THREE.PlaneGeometry(2, 2);
+                    const squareWireframe = new THREE.EdgesGeometry(geometry);
+                    const squareWireframeMesh = new THREE.LineSegments(squareWireframe, wireframeMaterial);
+                    shapeGroup.add(squareWireframeMesh);
+                    
+                    // Create clickable square
+                    createSquareParts(shapeGroup);
+                    break;
+                    
+                case 'circle':
+                    geometry = new THREE.CircleGeometry(1.5, 32);
+                    const circleWireframe = new THREE.EdgesGeometry(geometry);
+                    const circleWireframeMesh = new THREE.LineSegments(circleWireframe, wireframeMaterial);
+                    shapeGroup.add(circleWireframeMesh);
+                    
+                    // Create clickable circle
+                    createCircleParts(shapeGroup);
+                    break;
+                    
+                case 'triangle':
+                    geometry = new THREE.BufferGeometry();
+                    const vertices = new Float32Array([
+                        0, 1, 0,
+                        -1, -1, 0,
+                        1, -1, 0
+                    ]);
+                    geometry.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
+                    const triangleWireframe = new THREE.EdgesGeometry(geometry);
+                    const triangleWireframeMesh = new THREE.LineSegments(triangleWireframe, wireframeMaterial);
+                    shapeGroup.add(triangleWireframeMesh);
+                    
+                    // Create clickable triangle
+                    createTriangleParts(shapeGroup);
+                    break;
+                    
+                case 'rectangle':
+                    geometry = new THREE.PlaneGeometry(3, 2);
+                    const rectWireframe = new THREE.EdgesGeometry(geometry);
+                    const rectWireframeMesh = new THREE.LineSegments(rectWireframe, wireframeMaterial);
+                    shapeGroup.add(rectWireframeMesh);
+                    
+                    // Create clickable rectangle
+                    createRectangleParts(shapeGroup);
+                    break;
+            }
+            
+            scene.add(shapeGroup);
+            currentShape = shapeGroup;
+            
+            // Update UI
+            updateShapeInfo(shapeType);
+            updateFormulas(shapeType);
+            updateCalculator(shapeType);
+        }
+
+        // Create clickable cube faces and edges
+        function createCubeFaces(group) {
+            const faceColors = [0xff6b6b, 0x4ecdc4, 0x45b7d1, 0xf9ca24, 0x6c5ce7, 0xfd79a8];
+            const faceNames = ['Depan', 'Belakang', 'Atas', 'Bawah', 'Kanan', 'Kiri'];
+            
+            for (let i = 0; i < 6; i++) {
+                const faceGeometry = new THREE.PlaneGeometry(1.9, 1.9);
+                const faceMaterial = new THREE.MeshLambertMaterial({ 
+                    color: faceColors[i], 
+                    transparent: true, 
+                    opacity: 0.3,
+                    side: THREE.DoubleSide
+                });
+                const face = new THREE.Mesh(faceGeometry, faceMaterial);
+                
+                // Position faces
+                switch(i) {
+                    case 0: face.position.z = 1; break; // Front
+                    case 1: face.position.z = -1; face.rotation.y = Math.PI; break; // Back
+                    case 2: face.position.y = 1; face.rotation.x = -Math.PI/2; break; // Top
+                    case 3: face.position.y = -1; face.rotation.x = Math.PI/2; break; // Bottom
+                    case 4: face.position.x = 1; face.rotation.y = Math.PI/2; break; // Right
+                    case 5: face.position.x = -1; face.rotation.y = -Math.PI/2; break; // Left
+                }
+                
+                face.userData = { type: 'face', name: faceNames[i], originalColor: faceColors[i] };
+                clickableParts.push(face);
+                group.add(face);
+            }
+            
+            // Create clickable edges (rusuk)
+            createCubeEdges(group);
+        }
+
+        // Create clickable cube edges
+        function createCubeEdges(group) {
+            const edgePositions = [
+                // Bottom edges
+                [[-1, -1, -1], [1, -1, -1]], // Bottom front
+                [[1, -1, -1], [1, -1, 1]], // Bottom right
+                [[1, -1, 1], [-1, -1, 1]], // Bottom back
+                [[-1, -1, 1], [-1, -1, -1]], // Bottom left
+                
+                // Top edges
+                [[-1, 1, -1], [1, 1, -1]], // Top front
+                [[1, 1, -1], [1, 1, 1]], // Top right
+                [[1, 1, 1], [-1, 1, 1]], // Top back
+                [[-1, 1, 1], [-1, 1, -1]], // Top left
+                
+                // Vertical edges
+                [[-1, -1, -1], [-1, 1, -1]], // Front left
+                [[1, -1, -1], [1, 1, -1]], // Front right
+                [[1, -1, 1], [1, 1, 1]], // Back right
+                [[-1, -1, 1], [-1, 1, 1]] // Back left
+            ];
+            
+            const edgeNames = [
+                'Rusuk Bawah Depan', 'Rusuk Bawah Kanan', 'Rusuk Bawah Belakang', 'Rusuk Bawah Kiri',
+                'Rusuk Atas Depan', 'Rusuk Atas Kanan', 'Rusuk Atas Belakang', 'Rusuk Atas Kiri',
+                'Rusuk Vertikal Depan Kiri', 'Rusuk Vertikal Depan Kanan', 'Rusuk Vertikal Belakang Kanan', 'Rusuk Vertikal Belakang Kiri'
+            ];
+            
+            edgePositions.forEach((edge, index) => {
+                const points = [
+                    new THREE.Vector3(edge[0][0], edge[0][1], edge[0][2]),
+                    new THREE.Vector3(edge[1][0], edge[1][1], edge[1][2])
+                ];
+                
+                const geometry = new THREE.BufferGeometry().setFromPoints(points);
+                const material = new THREE.LineBasicMaterial({ 
+                    color: 0xffaa00, 
+                    linewidth: 8,
+                    transparent: true,
+                    opacity: 0.8
+                });
+                
+                const line = new THREE.Line(geometry, material);
+                line.userData = { 
+                    type: 'edge', 
+                    name: edgeNames[index], 
+                    originalColor: 0xffaa00,
+                    isEdge: true
+                };
+                
+                clickableParts.push(line);
+                group.add(line);
+            });
+        }
+
+        // Create clickable sphere parts
+        function createSphereParts(group) {
+            const colors = [0xff6b6b, 0x4ecdc4];
+            const names = ['Belahan Atas', 'Belahan Bawah'];
+            
+            for (let i = 0; i < 2; i++) {
+                const partGeometry = new THREE.SphereGeometry(1.4, 16, 8, 0, Math.PI * 2, i * Math.PI/2, Math.PI/2);
+                const partMaterial = new THREE.MeshLambertMaterial({ 
+                    color: colors[i], 
+                    transparent: true, 
+                    opacity: 0.3,
+                    side: THREE.DoubleSide
+                });
+                const part = new THREE.Mesh(partGeometry, partMaterial);
+                part.userData = { type: 'part', name: names[i], originalColor: colors[i] };
+                clickableParts.push(part);
+                group.add(part);
+            }
+        }
+
+        // Create clickable cylinder parts
+        function createCylinderParts(group) {
+            // Top circle
+            const topGeometry = new THREE.CircleGeometry(0.9, 16);
+            const topMaterial = new THREE.MeshLambertMaterial({ 
+                color: 0xff6b6b, 
+                transparent: true, 
+                opacity: 0.3,
+                side: THREE.DoubleSide
+            });
+            const top = new THREE.Mesh(topGeometry, topMaterial);
+            top.position.y = 1;
+            top.rotation.x = -Math.PI/2;
+            top.userData = { type: 'part', name: 'Tutup Atas', originalColor: 0xff6b6b };
+            clickableParts.push(top);
+            group.add(top);
+            
+            // Bottom circle
+            const bottomGeometry = new THREE.CircleGeometry(0.9, 16);
+            const bottomMaterial = new THREE.MeshLambertMaterial({ 
+                color: 0x4ecdc4, 
+                transparent: true, 
+                opacity: 0.3,
+                side: THREE.DoubleSide
+            });
+            const bottom = new THREE.Mesh(bottomGeometry, bottomMaterial);
+            bottom.position.y = -1;
+            bottom.rotation.x = Math.PI/2;
+            bottom.userData = { type: 'part', name: 'Alas', originalColor: 0x4ecdc4 };
+            clickableParts.push(bottom);
+            group.add(bottom);
+            
+            // Side surface
+            const sideGeometry = new THREE.CylinderGeometry(0.9, 0.9, 2, 16, 1, true);
+            const sideMaterial = new THREE.MeshLambertMaterial({ 
+                color: 0x45b7d1, 
+                transparent: true, 
+                opacity: 0.3,
+                side: THREE.DoubleSide
+            });
+            const side = new THREE.Mesh(sideGeometry, sideMaterial);
+            side.userData = { type: 'part', name: 'Selimut', originalColor: 0x45b7d1 };
+            clickableParts.push(side);
+            group.add(side);
+            
+            // Create cylinder edges
+            createCylinderEdges(group);
+        }
+
+        // Create clickable cylinder edges
+        function createCylinderEdges(group) {
+            // Top circle edge
+            const topEdgeGeometry = new THREE.RingGeometry(0.85, 0.95, 32);
+            const topEdgeMaterial = new THREE.MeshBasicMaterial({ 
+                color: 0xffaa00, 
+                transparent: true, 
+                opacity: 0.8,
+                side: THREE.DoubleSide
+            });
+            const topEdge = new THREE.Mesh(topEdgeGeometry, topEdgeMaterial);
+            topEdge.position.y = 1;
+            topEdge.rotation.x = -Math.PI/2;
+            topEdge.userData = { type: 'edge', name: 'Rusuk Lingkaran Atas', originalColor: 0xffaa00, isEdge: true };
+            clickableParts.push(topEdge);
+            group.add(topEdge);
+            
+            // Bottom circle edge
+            const bottomEdgeGeometry = new THREE.RingGeometry(0.85, 0.95, 32);
+            const bottomEdgeMaterial = new THREE.MeshBasicMaterial({ 
+                color: 0xffaa00, 
+                transparent: true, 
+                opacity: 0.8,
+                side: THREE.DoubleSide
+            });
+            const bottomEdge = new THREE.Mesh(bottomEdgeGeometry, bottomEdgeMaterial);
+            bottomEdge.position.y = -1;
+            bottomEdge.rotation.x = Math.PI/2;
+            bottomEdge.userData = { type: 'edge', name: 'Rusuk Lingkaran Bawah', originalColor: 0xffaa00, isEdge: true };
+            clickableParts.push(bottomEdge);
+            group.add(bottomEdge);
+        }
+
+        // Create clickable cone parts
+        function createConeParts(group) {
+            // Base circle
+            const baseGeometry = new THREE.CircleGeometry(0.9, 16);
+            const baseMaterial = new THREE.MeshLambertMaterial({ 
+                color: 0xff6b6b, 
+                transparent: true, 
+                opacity: 0.3,
+                side: THREE.DoubleSide
+            });
+            const base = new THREE.Mesh(baseGeometry, baseMaterial);
+            base.position.y = -1;
+            base.rotation.x = Math.PI/2;
+            base.userData = { type: 'part', name: 'Alas', originalColor: 0xff6b6b };
+            clickableParts.push(base);
+            group.add(base);
+            
+            // Side surface
+            const sideGeometry = new THREE.ConeGeometry(0.9, 2, 16, 1, true);
+            const sideMaterial = new THREE.MeshLambertMaterial({ 
+                color: 0xf9ca24, 
+                transparent: true, 
+                opacity: 0.3,
+                side: THREE.DoubleSide
+            });
+            const side = new THREE.Mesh(sideGeometry, sideMaterial);
+            side.userData = { type: 'part', name: 'Selimut', originalColor: 0xf9ca24 };
+            clickableParts.push(side);
+            group.add(side);
+            
+            // Create cone edges
+            createConeEdges(group);
+        }
+
+        // Create clickable cone edges
+        function createConeEdges(group) {
+            // Base circle edge
+            const baseEdgeGeometry = new THREE.RingGeometry(0.85, 0.95, 32);
+            const baseEdgeMaterial = new THREE.MeshBasicMaterial({ 
+                color: 0xffaa00, 
+                transparent: true, 
+                opacity: 0.8,
+                side: THREE.DoubleSide
+            });
+            const baseEdge = new THREE.Mesh(baseEdgeGeometry, baseEdgeMaterial);
+            baseEdge.position.y = -1;
+            baseEdge.rotation.x = Math.PI/2;
+            baseEdge.userData = { type: 'edge', name: 'Rusuk Lingkaran Alas', originalColor: 0xffaa00, isEdge: true };
+            clickableParts.push(baseEdge);
+            group.add(baseEdge);
+            
+            // Create several generator lines (garis pelukis)
+            for (let i = 0; i < 8; i++) {
+                const angle = (i / 8) * Math.PI * 2;
+                const x = Math.cos(angle) * 0.9;
+                const z = Math.sin(angle) * 0.9;
+                
+                const points = [
+                    new THREE.Vector3(x, -1, z), // Base point
+                    new THREE.Vector3(0, 1, 0)   // Apex
+                ];
+                
+                const geometry = new THREE.BufferGeometry().setFromPoints(points);
+                const material = new THREE.LineBasicMaterial({ 
+                    color: 0xffaa00, 
+                    linewidth: 6,
+                    transparent: true,
+                    opacity: 0.6
+                });
+                
+                const line = new THREE.Line(geometry, material);
+                line.userData = { 
+                    type: 'edge', 
+                    name: `Garis Pelukis ${i + 1}`, 
+                    originalColor: 0xffaa00,
+                    isEdge: true
+                };
+                
+                clickableParts.push(line);
+                group.add(line);
+            }
+        }
+
+        // Create clickable 2D shapes
+        function createSquareParts(group) {
+            const geometry = new THREE.PlaneGeometry(1.9, 1.9);
+            const material = new THREE.MeshLambertMaterial({ 
+                color: 0x6c5ce7, 
+                transparent: true, 
+                opacity: 0.3,
+                side: THREE.DoubleSide
+            });
+            const square = new THREE.Mesh(geometry, material);
+            square.userData = { type: 'shape', name: 'Persegi', originalColor: 0x6c5ce7 };
+            clickableParts.push(square);
+            group.add(square);
+            
+            // Create square edges
+            createSquareEdges(group);
+        }
+
+        function createCircleParts(group) {
+            const geometry = new THREE.CircleGeometry(1.4, 32);
+            const material = new THREE.MeshLambertMaterial({ 
+                color: 0xfd79a8, 
+                transparent: true, 
+                opacity: 0.3,
+                side: THREE.DoubleSide
+            });
+            const circle = new THREE.Mesh(geometry, material);
+            circle.userData = { type: 'shape', name: 'Lingkaran', originalColor: 0xfd79a8 };
+            clickableParts.push(circle);
+            group.add(circle);
+            
+            // Create circle edge
+            createCircleEdges(group);
+        }
+
+        function createTriangleParts(group) {
+            const geometry = new THREE.BufferGeometry();
+            const vertices = new Float32Array([
+                0, 0.9, 0,
+                -0.9, -0.9, 0,
+                0.9, -0.9, 0
+            ]);
+            geometry.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
+            geometry.computeVertexNormals();
+            const material = new THREE.MeshLambertMaterial({ 
+                color: 0x00b894, 
+                transparent: true, 
+                opacity: 0.3,
+                side: THREE.DoubleSide
+            });
+            const triangle = new THREE.Mesh(geometry, material);
+            triangle.userData = { type: 'shape', name: 'Segitiga', originalColor: 0x00b894 };
+            clickableParts.push(triangle);
+            group.add(triangle);
+            
+            // Create triangle edges
+            createTriangleEdges(group);
+        }
+
+        function createRectangleParts(group) {
+            const geometry = new THREE.PlaneGeometry(2.9, 1.9);
+            const material = new THREE.MeshLambertMaterial({ 
+                color: 0x00cec9, 
+                transparent: true, 
+                opacity: 0.3,
+                side: THREE.DoubleSide
+            });
+            const rectangle = new THREE.Mesh(geometry, material);
+            rectangle.userData = { type: 'shape', name: 'Persegi Panjang', originalColor: 0x00cec9 };
+            clickableParts.push(rectangle);
+            group.add(rectangle);
+            
+            // Create rectangle edges
+            createRectangleEdges(group);
+        }
+
+        // Create edges for 2D shapes
+        function createSquareEdges(group) {
+            const edgePositions = [
+                [[-0.95, 0.95, 0], [0.95, 0.95, 0]], // Top
+                [[0.95, 0.95, 0], [0.95, -0.95, 0]], // Right
+                [[0.95, -0.95, 0], [-0.95, -0.95, 0]], // Bottom
+                [[-0.95, -0.95, 0], [-0.95, 0.95, 0]] // Left
+            ];
+            
+            const edgeNames = ['Sisi Atas', 'Sisi Kanan', 'Sisi Bawah', 'Sisi Kiri'];
+            
+            edgePositions.forEach((edge, index) => {
+                const points = [
+                    new THREE.Vector3(edge[0][0], edge[0][1], edge[0][2]),
+                    new THREE.Vector3(edge[1][0], edge[1][1], edge[1][2])
+                ];
+                
+                const geometry = new THREE.BufferGeometry().setFromPoints(points);
+                const material = new THREE.LineBasicMaterial({ 
+                    color: 0xffaa00, 
+                    linewidth: 8,
+                    transparent: true,
+                    opacity: 0.8
+                });
+                
+                const line = new THREE.Line(geometry, material);
+                line.userData = { 
+                    type: 'edge', 
+                    name: edgeNames[index], 
+                    originalColor: 0xffaa00,
+                    isEdge: true
+                };
+                
+                clickableParts.push(line);
+                group.add(line);
+            });
+        }
+
+        function createCircleEdges(group) {
+            const edgeGeometry = new THREE.RingGeometry(1.35, 1.45, 64);
+            const edgeMaterial = new THREE.MeshBasicMaterial({ 
+                color: 0xffaa00, 
+                transparent: true, 
+                opacity: 0.8,
+                side: THREE.DoubleSide
+            });
+            const edge = new THREE.Mesh(edgeGeometry, edgeMaterial);
+            edge.userData = { type: 'edge', name: 'Keliling Lingkaran', originalColor: 0xffaa00, isEdge: true };
+            clickableParts.push(edge);
+            group.add(edge);
+        }
+
+        function createTriangleEdges(group) {
+            const edgePositions = [
+                [[0, 0.9, 0], [-0.9, -0.9, 0]], // Left side
+                [[-0.9, -0.9, 0], [0.9, -0.9, 0]], // Bottom
+                [[0.9, -0.9, 0], [0, 0.9, 0]] // Right side
+            ];
+            
+            const edgeNames = ['Sisi Kiri', 'Sisi Bawah', 'Sisi Kanan'];
+            
+            edgePositions.forEach((edge, index) => {
+                const points = [
+                    new THREE.Vector3(edge[0][0], edge[0][1], edge[0][2]),
+                    new THREE.Vector3(edge[1][0], edge[1][1], edge[1][2])
+                ];
+                
+                const geometry = new THREE.BufferGeometry().setFromPoints(points);
+                const material = new THREE.LineBasicMaterial({ 
+                    color: 0xffaa00, 
+                    linewidth: 8,
+                    transparent: true,
+                    opacity: 0.8
+                });
+                
+                const line = new THREE.Line(geometry, material);
+                line.userData = { 
+                    type: 'edge', 
+                    name: edgeNames[index], 
+                    originalColor: 0xffaa00,
+                    isEdge: true
+                };
+                
+                clickableParts.push(line);
+                group.add(line);
+            });
+        }
+
+        function createRectangleEdges(group) {
+            const edgePositions = [
+                [[-1.45, 0.95, 0], [1.45, 0.95, 0]], // Top
+                [[1.45, 0.95, 0], [1.45, -0.95, 0]], // Right
+                [[1.45, -0.95, 0], [-1.45, -0.95, 0]], // Bottom
+                [[-1.45, -0.95, 0], [-1.45, 0.95, 0]] // Left
+            ];
+            
+            const edgeNames = ['Sisi Atas', 'Sisi Kanan', 'Sisi Bawah', 'Sisi Kiri'];
+            
+            edgePositions.forEach((edge, index) => {
+                const points = [
+                    new THREE.Vector3(edge[0][0], edge[0][1], edge[0][2]),
+                    new THREE.Vector3(edge[1][0], edge[1][1], edge[1][2])
+                ];
+                
+                const geometry = new THREE.BufferGeometry().setFromPoints(points);
+                const material = new THREE.LineBasicMaterial({ 
+                    color: 0xffaa00, 
+                    linewidth: 8,
+                    transparent: true,
+                    opacity: 0.8
+                });
+                
+                const line = new THREE.Line(geometry, material);
+                line.userData = { 
+                    type: 'edge', 
+                    name: edgeNames[index], 
+                    originalColor: 0xffaa00,
+                    isEdge: true
+                };
+                
+                clickableParts.push(line);
+                group.add(line);
+            });
+        }
+
+        function updateShapeInfo(shapeType) {
+            const data = shapeData[shapeType];
+            document.getElementById('shape-info').innerHTML = `
+                <div class="space-y-2">
+                    <h4 class="font-semibold text-lg text-gray-800">${data.name}</h4>
+                    <p class="text-sm"><span class="font-medium">Jenis:</span> ${data.type}</p>
+                    <p class="text-sm">${data.info}</p>
+                </div>
+            `;
+        }
+
+        function updateFormulas(shapeType) {
+            const data = shapeData[shapeType];
+            let formulaHTML = `
+                <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-4 rounded-lg border-l-4 border-blue-500">
+                    <h4 class="font-semibold text-lg text-gray-800 mb-3">${data.name}</h4>
+                    <div class="space-y-3">
+            `;
+            
+            Object.entries(data.formulas).forEach(([key, formula]) => {
+                const label = key === 'volume' ? 'Volume' : 
+                             key === 'surface' ? 'Luas Permukaan' :
+                             key === 'area' ? 'Luas' : 'Keliling';
+                formulaHTML += `
+                    <div class="bg-white p-3 rounded border">
+                        <div class="font-medium text-gray-700">${label}:</div>
+                        <div class="text-lg font-mono text-blue-600 mt-1">${formula}</div>
+                    </div>
+                `;
+            });
+            
+            formulaHTML += '</div></div>';
+            document.getElementById('formula-content').innerHTML = formulaHTML;
+        }
+
+        function updateCalculator(shapeType) {
+            const data = shapeData[shapeType];
+            let calcHTML = '<div class="space-y-3">';
+            
+            data.inputs.forEach((input, index) => {
+                calcHTML += `
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">${input}</label>
+                        <input type="number" id="input-${index}" placeholder="Masukkan nilai" 
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                `;
+            });
+            
+            calcHTML += `
+                <button onclick="calculate('${shapeType}')" 
+                        class="w-full bg-gradient-to-r from-green-400 to-green-600 text-white py-2 px-4 rounded-lg font-medium hover:from-green-500 hover:to-green-700 transition-all">
+                    🧮 Hitung
+                </button>
+                <div id="calc-result" class="mt-3"></div>
+            </div>`;
+            
+            document.getElementById('calculator').innerHTML = calcHTML;
+        }
+
+        function calculate(shapeType) {
+            const data = shapeData[shapeType];
+            const inputs = [];
+            
+            // Get input values
+            for (let i = 0; i < data.inputs.length; i++) {
+                const value = parseFloat(document.getElementById(`input-${i}`).value);
+                if (isNaN(value) || value <= 0) {
+                    document.getElementById('calc-result').innerHTML = 
+                        '<div class="bg-red-100 border border-red-400 text-red-700 px-3 py-2 rounded">Masukkan nilai yang valid!</div>';
+                    return;
+                }
+                inputs.push(value);
+            }
+            
+            let results = {};
+            
+            // Calculate based on shape type
+            switch(shapeType) {
+                case 'cube':
+                    results.volume = Math.pow(inputs[0], 3);
+                    results.surface = 6 * Math.pow(inputs[0], 2);
+                    break;
+                case 'sphere':
+                    results.volume = (4/3) * Math.PI * Math.pow(inputs[0], 3);
+                    results.surface = 4 * Math.PI * Math.pow(inputs[0], 2);
+                    break;
+                case 'cylinder':
+                    results.volume = Math.PI * Math.pow(inputs[0], 2) * inputs[1];
+                    results.surface = 2 * Math.PI * inputs[0] * (inputs[0] + inputs[1]);
+                    break;
+                case 'cone':
+                    results.volume = (1/3) * Math.PI * Math.pow(inputs[0], 2) * inputs[1];
+                    const s = inputs[2] || Math.sqrt(Math.pow(inputs[0], 2) + Math.pow(inputs[1], 2));
+                    results.surface = Math.PI * inputs[0] * (inputs[0] + s);
+                    break;
+                case 'square':
+                    results.area = Math.pow(inputs[0], 2);
+                    results.perimeter = 4 * inputs[0];
+                    break;
+                case 'circle':
+                    results.area = Math.PI * Math.pow(inputs[0], 2);
+                    results.perimeter = 2 * Math.PI * inputs[0];
+                    break;
+                case 'triangle':
+                    results.area = 0.5 * inputs[0] * inputs[1];
+                    results.perimeter = inputs[0] + (inputs[2] || 0) + (inputs[3] || 0);
+                    break;
+                case 'rectangle':
+                    results.area = inputs[0] * inputs[1];
+                    results.perimeter = 2 * (inputs[0] + inputs[1]);
+                    break;
+            }
+            
+            // Display results
+            let resultHTML = '<div class="bg-green-50 border border-green-200 rounded-lg p-3 space-y-2">';
+            Object.entries(results).forEach(([key, value]) => {
+                const label = key === 'volume' ? 'Volume' : 
+                             key === 'surface' ? 'Luas Permukaan' :
+                             key === 'area' ? 'Luas' : 'Keliling';
+                const unit = key === 'volume' ? '³' : key === 'perimeter' ? '' : '²';
+                resultHTML += `<div><span class="font-medium">${label}:</span> ${value.toFixed(2)}${unit}</div>`;
+            });
+            resultHTML += '</div>';
+            
+            document.getElementById('calc-result').innerHTML = resultHTML;
+        }
+
+        function highlightParts() {
+            if (!clickableParts.length) return;
+            
+            // Highlight all clickable parts sequentially
+            clickableParts.forEach((part, index) => {
+                setTimeout(() => {
+                    part.material.opacity = 0.8;
+                    part.material.emissive = new THREE.Color(0x666666);
+                    
+                    setTimeout(() => {
+                        part.material.opacity = 0.3;
+                        part.material.emissive = new THREE.Color(0x000000);
+                    }, 800);
+                }, index * 200);
+            });
+        }
+
+        function updateSize() {
+            if (!shapeGroup) return;
+            const scale = parseFloat(document.getElementById('sizeSlider').value);
+            shapeGroup.scale.set(scale, scale, scale);
+        }
+
+        function updateRotation() {
+            if (!shapeGroup) return;
+            const rotation = parseFloat(document.getElementById('rotationSlider').value) * Math.PI / 180;
+            shapeGroup.rotation.y = rotation;
+        }
+
+        // Mouse and touch event handlers
+        function onMouseDown(event) {
+            isMouseDown = true;
+            mouseX = event.clientX;
+            mouseY = event.clientY;
+        }
+
+        function onMouseMove(event) {
+            if (!isMouseDown) return;
+            
+            const deltaX = event.clientX - mouseX;
+            const deltaY = event.clientY - mouseY;
+            
+            targetRotationY += deltaX * 0.01;
+            targetRotationX += deltaY * 0.01;
+            
+            mouseX = event.clientX;
+            mouseY = event.clientY;
+        }
+
+        function onMouseUp() {
+            isMouseDown = false;
+        }
+
+        function onWheel(event) {
+            camera.position.z += event.deltaY * 0.01;
+            camera.position.z = Math.max(2, Math.min(10, camera.position.z));
+        }
+
+        function onTouchStart(event) {
+            if (event.touches.length === 1) {
+                mouseX = event.touches[0].clientX;
+                mouseY = event.touches[0].clientY;
+                isMouseDown = true;
+            }
+        }
+
+        function onTouchMove(event) {
+            if (event.touches.length === 1 && isMouseDown) {
+                const deltaX = event.touches[0].clientX - mouseX;
+                const deltaY = event.touches[0].clientY - mouseY;
+                
+                targetRotationY += deltaX * 0.01;
+                targetRotationX += deltaY * 0.01;
+                
+                mouseX = event.touches[0].clientX;
+                mouseY = event.touches[0].clientY;
+            }
+        }
+
+        function onTouchEnd() {
+            isMouseDown = false;
+        }
+
+        function animate() {
+            animationId = requestAnimationFrame(animate);
+            
+            // Smooth rotation
+            currentRotationX += (targetRotationX - currentRotationX) * 0.05;
+            currentRotationY += (targetRotationY - currentRotationY) * 0.05;
+            
+            if (shapeGroup) {
+                shapeGroup.rotation.x = currentRotationX;
+                shapeGroup.rotation.y = currentRotationY;
+            }
+            
+            renderer.render(scene, camera);
+        }
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            const container = document.getElementById('canvas-container');
+            camera.aspect = container.offsetWidth / container.offsetHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.offsetWidth, container.offsetHeight);
+        });
+
+        // Initialize when page loads
+        window.addEventListener('load', () => {
+            initThreeJS();
+            selectShape('cube'); // Default shape
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98baff2b543c283c',t:'MTc1OTk4MjY5Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
