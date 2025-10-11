@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Bangun Master - Media Pembelajaran Interaktif (Responsive)</title>
+  <style>
+    :root {
+      --bg1: #0f2027;
+      --bg2: #203a43;
+      --bg3: #2c5364;
+      --accent: #00e0a4;
+      --accent2: #ffcc00;
+      --danger: #ff4d4d;
+      --text: #e8f6ff;
+      --muted: #a9c6d6;
+    }
+    * { box-sizing: border-box; font-family: "Segoe UI", Arial, sans-serif; }
+    html, body { margin: 0; height: 100%; }
+    /* Grid: bar atas auto, kanvas isi sisa tinggi layar */
+    body {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      color: var(--text);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    /* UI bar fleksibel + wrap di layar kecil */
+    #ui {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      background: rgba(8, 28, 38, 0.6);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      z-index: 10;
+    }
+    .panel {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(15, 40, 54, 0.6);
+      border: 1px solid rgba(255,255,255,0.08);
+      flex: 1 1 280px;
+      min-width: 220px;
+    }
+    .panel h1 {
+      margin: 0;
+      font-size: clamp(16px, 2.2vw, 20px);
+      letter-spacing: 0.5px;
+      color: var(--accent);
+    }
+    .stat {
+      font-size: clamp(12px, 1.8vw, 14px);
+      color: var(--muted);
+    }
+    .stat b { color: var(--text); }
+
+    button, select {
+      appearance: none;
+      border: none;
+      outline: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      color: #06202c;
+      background: linear-gradient(180deg, #bdfcff 0%, #7fdfec 100%);
+      box-shadow: 0 2px 0 #5bb1bc, inset 0 1px 0 rgba(255,255,255,0.5);
+      cursor: pointer;
+      transition: transform 0.05s ease, box-shadow 0.1s ease;
+      font-size: clamp(12px, 2vw, 14px);
+    }
+    button:hover { transform: translateY(-1px); }
+    button:active { transform: translateY(1px); }
+    button.secondary {
+      background: linear-gradient(180deg, #ffe99d 0%, #ffd15b 100%);
+      box-shadow: 0 2px 0 #d7a83a, inset 0 1px 0 rgba(255,255,255,0.5);
+    }
+    button.danger {
+      background: linear-gradient(180deg, #ffa7a7 0%, #ff5c5c 100%);
+      box-shadow: 0 2px 0 #c54545, inset 0 1px 0 rgba(255,255,255,0.5);
+    }
+    select {
+      padding-right: 36px;
+      background-image: linear-gradient(180deg, #bdfcff 0%, #7fdfec 100%), 
+        linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0));
+      background-origin: border-box;
+    }
+
+    .controls {
+      display: grid;
+      grid-auto-flow: column;
+      gap: 8px;
+      font-size: clamp(11px, 1.7vw, 12px);
+      color: var(--muted);
+      align-items: center;
+      min-width: 260px;
+    }
+    .kbd {
+      display: inline-flex;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      font-weight: 700;
+      font-size: clamp(10px, 1.6vw, 11px);
+    }
+
+    /* Kanvas isi baris kedua sepenuhnya */
+    #gameCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: radial-gradient(ellipse at center, #09374c 0%, #08212c 60%, #071922 100%);
+    }
+
+    /* Overlay full-screen */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      pointer-events: none;
+      z-index: 1000;
+    }
+    .overlay.show { display: grid; }
+    .card {
+      pointer-events: all;
+      padding: 22px 18px;
+      border-radius: 14px;
+      background: rgba(12, 34, 46, 0.92);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.35);
+      width: min(520px, 92vw);
+      color: var(--text);
+    }
+    .card h2 { margin: 0 0 10px 0; font-size: clamp(18px, 3.2vw, 24px); color: var(--accent); }
+    .card p { margin: 6px 0; font-size: clamp(13px, 2.4vw, 15px); color: var(--muted); }
+    .card .actions { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      display: inline-block; padding: 6px 10px; border-radius: 999px;
+      border: 1px dashed rgba(255,255,255,0.18); color: var(--text);
+      font-size: 12px; background: rgba(255,255,255,0.06);
+    }
+
+    @media (max-width: 720px) {
+      .controls { display: none; }
+      .panel h1 { font-size: clamp(16px, 3vw, 18px); }
+    }
+  </style>
+</head>
+<body>
+  <div id="ui">
+    <div class="panel">
+      <h1>Bangun Master</h1>
+      <div class="stat">Skor: <b id="scoreText">0</b></div>
+      <div class="stat">Level: <b id="levelText">1</b></div>
+      <div class="stat">Waktu: <b id="timeText">0</b> dtk</div>
+      <div class="stat">Rekor: <b id="highText">0</b></div>
+    </div>
+
+    <select id="difficultySelect" title="Kesulitan">
+      <option value="easy">Mudah</option>
+      <option value="medium">Sedang</option>
+      <option value="hard">Sulit</option>
+    </select>
+
+    <button id="startBtn">Mulai</button>
+    <button id="pauseBtn" class="secondary">Jeda</button>
+    <button id="hintBtn" class="secondary">Hint</button>
+    <button id="undoBtn" class="secondary">Undo</button>
+
+    <div class="controls">
+      <span class="pill">Kontrol</span>
+      <span class="kbd">WASD / Panah</span> Gerak kursor
+      <span class="kbd">Spasi</span> Pilih
+      <span class="kbd">H</span> Hint
+      <span class="kbd">U</span> Undo
+      <span class="kbd">P</span> Jeda
+    </div>
+  </div>
+
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- Overlay Menu -->
+  <div class="overlay" id="menuOverlay">
+    <div class="card">
+      <h2>Media Pembelajaran: Bangun Datar & Bangun Ruang</h2>
+      <p>Pilih kesulitan, lalu tekan Mulai. Cocokkan bentuk dengan namanya untuk menyelesaikan level.</p>
+      <p>Level 1: Bangun Datar • Level 2: Bangun Ruang • Level 3: Campuran</p>
+      <div class="actions">
+        <button id="menuStartBtn">Mulai Permainan</button>
+        <select id="menuDiffSelect">
+          <option value="easy">Mudah</option>
+          <option value="medium">Sedang</option>
+          <option value="hard">Sulit</option>
+        </select>
+      </div>
+      <p class="stat">Tip: Sentuh/klik ubin untuk memilih. Gunakan Hint bila perlu.</p>
+    </div>
+  </div>
+
+  <!-- Overlay Game Over -->
+  <div class="overlay" id="gameOverOverlay">
+    <div class="card">
+      <h2 id="gameOverTitle">Game Over</h2>
+      <p id="gameOverMsg">Skor akhir: 0</p>
+      <p>Rekor: <b id="finalHigh">0</b></p>
+      <div class="actions">
+        <button id="restartBtn">Ulangi</button>
+        <button id="nextLevelBtn" class="secondary">Lanjut Level</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+'use strict';
+
+/* Utility helpers */
+function clamp(val, min, max) { return Math.max(min, Math.min(max, val)); }
+function shuffle(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = array[i]; array[i] = array[j]; array[j] = tmp;
+  }
+  return array;
+}
+
+class InputManager {
+  constructor(canvas) {
+    this.keys = {};
+    this.mouse = { x: 0, y: 0, pressed: false, down: false };
+    this.touch = { x: 0, y: 0, active: false };
+    this.canvas = canvas;
+    this._bindEvents();
+  }
+  _mapKey(e) { this.keys[e.code] = e.type === 'keydown'; }
+  _bindEvents() {
+    document.addEventListener('keydown', (e) => {
+      if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyW','KeyA','KeyS','KeyD','KeyH','KeyU','KeyP'].includes(e.code)) {
+        e.preventDefault();
+      }
+      this._mapKey(e);
+    }, { passive: false });
+    document.addEventListener('keyup', (e) => this._mapKey(e));
+
+    const posFromEvent = (clientX, clientY) => {
+      const rect = this.canvas.getBoundingClientRect();
+      const scaleX = this.canvas.width / rect.width;
+      const scaleY = this.canvas.height / rect.height;
+      return { x: (clientX - rect.left) * scaleX, y: (clientY - rect.top) * scaleY };
+    };
+
+    this.canvas.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      const p = posFromEvent(e.clientX, e.clientY);
+      this.mouse.x = p.x; this.mouse.y = p.y;
+      this.mouse.down = true;
