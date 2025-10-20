@@ -366,6 +366,15 @@
             }
         }
 
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
         .progress-bar {
             background: #e2e8f0;
             border-radius: 10px;
@@ -415,13 +424,227 @@
         </header>
 
         <nav class="nav-tabs">
-            <button class="tab-btn active" onclick="showTab('pertemuan1')">📐 Pertemuan 1: Keliling</button>
+            <button class="tab-btn active" onclick="showTab('materi')">📖 Materi Pembelajaran</button>
+            <button class="tab-btn" onclick="showTab('pertemuan1')">📐 Pertemuan 1: Keliling</button>
             <button class="tab-btn" onclick="showTab('pertemuan2')">📏 Pertemuan 2: Luas</button>
             <button class="tab-btn" onclick="showTab('kuis')">🎯 Kuis Interaktif</button>
         </nav>
 
+        <!-- Materi Pembelajaran -->
+        <section id="materi" class="content-section active">
+            <h2 style="text-align: center; color: #4a5568; font-size: 2rem; margin-bottom: 30px;">
+                📖 Materi Pembelajaran: Konsep Keliling dan Luas
+            </h2>
+            
+            <!-- Konsep Dasar -->
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 20px; padding: 30px; margin-bottom: 30px; color: white;">
+                <h3 style="font-size: 1.8rem; margin-bottom: 20px; text-align: center;">🎯 Apa itu Bangun Datar?</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+                    <div style="background: rgba(255,255,255,0.2); border-radius: 15px; padding: 20px; backdrop-filter: blur(10px);">
+                        <h4 style="margin-bottom: 15px;">🔷 Definisi</h4>
+                        <p>Bangun datar adalah bentuk geometri yang memiliki panjang dan lebar, tetapi tidak memiliki tinggi atau kedalaman. Bangun datar hanya memiliki 2 dimensi.</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.2); border-radius: 15px; padding: 20px; backdrop-filter: blur(10px);">
+                        <h4 style="margin-bottom: 15px;">📐 Contoh Bangun Datar</h4>
+                        <p>Persegi, persegi panjang, segitiga, lingkaran, trapesium, belah ketupat, dan layang-layang.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Konsep Keliling -->
+            <div style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); border-radius: 20px; padding: 30px; margin-bottom: 30px;">
+                <h3 style="font-size: 1.8rem; margin-bottom: 20px; text-align: center; color: #744210;">🔄 Apa itu Keliling?</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                    <div style="background: white; border-radius: 15px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                        <h4 style="color: #744210; margin-bottom: 15px;">📏 Pengertian Keliling</h4>
+                        <p style="color: #4a5568; line-height: 1.6;">
+                            <strong>Keliling</strong> adalah panjang garis yang mengelilingi suatu bangun datar. 
+                            Bayangkan kamu berjalan mengelilingi lapangan, jarak yang kamu tempuh itulah keliling lapangan!
+                        </p>
+                        <div style="background: #fef5e7; border-radius: 10px; padding: 15px; margin-top: 15px;">
+                            <strong>💡 Contoh Sehari-hari:</strong><br>
+                            • Pagar yang mengelilingi rumah<br>
+                            • Tali yang melingkari kotak<br>
+                            • Bingkai foto
+                        </div>
+                    </div>
+                    
+                    <div style="background: white; border-radius: 15px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                        <h4 style="color: #744210; margin-bottom: 15px;">🧮 Cara Menghitung Keliling</h4>
+                        <div style="color: #4a5568; line-height: 1.6;">
+                            <p><strong>Prinsip dasar:</strong> Jumlahkan semua sisi yang mengelilingi bangun datar</p>
+                            
+                            <div style="background: #e6fffa; border-radius: 10px; padding: 15px; margin: 15px 0;">
+                                <strong>🟨 Persegi:</strong> K = 4 × s<br>
+                                <small>(4 sisi sama panjang)</small>
+                            </div>
+                            
+                            <div style="background: #f0fff4; border-radius: 10px; padding: 15px; margin: 15px 0;">
+                                <strong>🟦 Persegi Panjang:</strong> K = 2 × (p + l)<br>
+                                <small>(2 pasang sisi yang sama)</small>
+                            </div>
+                            
+                            <div style="background: #fef5e7; border-radius: 10px; padding: 15px; margin: 15px 0;">
+                                <strong>🔺 Segitiga:</strong> K = a + b + c<br>
+                                <small>(jumlah ketiga sisi)</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Animasi Keliling -->
+                <div style="background: white; border-radius: 15px; padding: 25px; margin-top: 25px; text-align: center;">
+                    <h4 style="color: #744210; margin-bottom: 20px;">🎬 Visualisasi Keliling</h4>
+                    <div style="display: flex; justify-content: center; align-items: center; gap: 30px; flex-wrap: wrap;">
+                        <div style="position: relative;">
+                            <div style="width: 100px; height: 100px; border: 4px dashed #ff6b6b; border-radius: 10px; animation: rotate 3s linear infinite;"></div>
+                            <p style="margin-top: 10px; color: #4a5568; font-weight: bold;">Keliling Persegi</p>
+                        </div>
+                        <div style="position: relative;">
+                            <div style="width: 120px; height: 80px; border: 4px dashed #4ecdc4; border-radius: 10px; animation: rotate 3s linear infinite;"></div>
+                            <p style="margin-top: 10px; color: #4a5568; font-weight: bold;">Keliling Persegi Panjang</p>
+                        </div>
+                        <div style="position: relative;">
+                            <div style="width: 100px; height: 100px; border: 4px dashed #54a0ff; border-radius: 50%; animation: rotate 3s linear infinite;"></div>
+                            <p style="margin-top: 10px; color: #4a5568; font-weight: bold;">Keliling Lingkaran</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Konsep Luas -->
+            <div style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); border-radius: 20px; padding: 30px; margin-bottom: 30px;">
+                <h3 style="font-size: 1.8rem; margin-bottom: 20px; text-align: center; color: #2d3748;">📐 Apa itu Luas?</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                    <div style="background: white; border-radius: 15px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                        <h4 style="color: #2d3748; margin-bottom: 15px;">📏 Pengertian Luas</h4>
+                        <p style="color: #4a5568; line-height: 1.6;">
+                            <strong>Luas</strong> adalah besarnya daerah yang dibatasi oleh keliling suatu bangun datar. 
+                            Bayangkan berapa banyak kertas kecil yang dibutuhkan untuk menutupi seluruh permukaan meja!
+                        </p>
+                        <div style="background: #e6fffa; border-radius: 10px; padding: 15px; margin-top: 15px;">
+                            <strong>💡 Contoh Sehari-hari:</strong><br>
+                            • Luas lantai rumah<br>
+                            • Luas kain untuk membuat baju<br>
+                            • Luas kertas untuk menggambar
+                        </div>
+                    </div>
+                    
+                    <div style="background: white; border-radius: 15px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                        <h4 style="color: #2d3748; margin-bottom: 15px;">🧮 Cara Menghitung Luas</h4>
+                        <div style="color: #4a5568; line-height: 1.6;">
+                            <p><strong>Prinsip dasar:</strong> Menghitung berapa satuan persegi yang dapat mengisi bangun datar</p>
+                            
+                            <div style="background: #fff5f5; border-radius: 10px; padding: 15px; margin: 15px 0;">
+                                <strong>🟨 Persegi:</strong> L = s × s = s²<br>
+                                <small>(sisi dikali sisi)</small>
+                            </div>
+                            
+                            <div style="background: #f0f9ff; border-radius: 10px; padding: 15px; margin: 15px 0;">
+                                <strong>🟦 Persegi Panjang:</strong> L = p × l<br>
+                                <small>(panjang dikali lebar)</small>
+                            </div>
+                            
+                            <div style="background: #fef5e7; border-radius: 10px; padding: 15px; margin: 15px 0;">
+                                <strong>🔺 Segitiga:</strong> L = ½ × a × t<br>
+                                <small>(setengah kali alas kali tinggi)</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Visualisasi Luas -->
+                <div style="background: white; border-radius: 15px; padding: 25px; margin-top: 25px; text-align: center;">
+                    <h4 style="color: #2d3748; margin-bottom: 20px;">🎬 Visualisasi Luas dengan Kotak Satuan</h4>
+                    <div style="display: flex; justify-content: center; align-items: center; gap: 40px; flex-wrap: wrap;">
+                        <div>
+                            <div style="display: grid; grid-template-columns: repeat(4, 20px); grid-template-rows: repeat(4, 20px); gap: 2px; margin: 0 auto;">
+                                <div style="background: #ffd700; border: 1px solid #ff6b6b;"></div>
+                                <div style="background: #ffd700; border: 1px solid #ff6b6b;"></div>
+                                <div style="background: #ffd700; border: 1px solid #ff6b6b;"></div>
+                                <div style="background: #ffd700; border: 1px solid #ff6b6b;"></div>
+                                <div style="background: #ffd700; border: 1px solid #ff6b6b;"></div>
+                                <div style="background: #ffd700; border: 1px solid #ff6b6b;"></div>
+                                <div style="background: #ffd700; border: 1px solid #ff6b6b;"></div>
+                                <div style="background: #ffd700; border: 1px solid #ff6b6b;"></div>
+                                <div style="background: #ffd700; border: 1px solid #ff6b6b;"></div>
+                                <div style="background: #ffd700; border: 1px solid #ff6b6b;"></div>
+                                <div style="background: #ffd700; border: 1px solid #ff6b6b;"></div>
+                                <div style="background: #ffd700; border: 1px solid #ff6b6b;"></div>
+                                <div style="background: #ffd700; border: 1px solid #ff6b6b;"></div>
+                                <div style="background: #ffd700; border: 1px solid #ff6b6b;"></div>
+                                <div style="background: #ffd700; border: 1px solid #ff6b6b;"></div>
+                                <div style="background: #ffd700; border: 1px solid #ff6b6b;"></div>
+                            </div>
+                            <p style="margin-top: 10px; color: #4a5568; font-weight: bold;">Persegi: 4×4 = 16 satuan</p>
+                        </div>
+                        
+                        <div>
+                            <div style="display: grid; grid-template-columns: repeat(5, 20px); grid-template-rows: repeat(3, 20px); gap: 2px; margin: 0 auto;">
+                                <div style="background: #4ecdc4; border: 1px solid #45b7aa;"></div>
+                                <div style="background: #4ecdc4; border: 1px solid #45b7aa;"></div>
+                                <div style="background: #4ecdc4; border: 1px solid #45b7aa;"></div>
+                                <div style="background: #4ecdc4; border: 1px solid #45b7aa;"></div>
+                                <div style="background: #4ecdc4; border: 1px solid #45b7aa;"></div>
+                                <div style="background: #4ecdc4; border: 1px solid #45b7aa;"></div>
+                                <div style="background: #4ecdc4; border: 1px solid #45b7aa;"></div>
+                                <div style="background: #4ecdc4; border: 1px solid #45b7aa;"></div>
+                                <div style="background: #4ecdc4; border: 1px solid #45b7aa;"></div>
+                                <div style="background: #4ecdc4; border: 1px solid #45b7aa;"></div>
+                                <div style="background: #4ecdc4; border: 1px solid #45b7aa;"></div>
+                                <div style="background: #4ecdc4; border: 1px solid #45b7aa;"></div>
+                                <div style="background: #4ecdc4; border: 1px solid #45b7aa;"></div>
+                                <div style="background: #4ecdc4; border: 1px solid #45b7aa;"></div>
+                                <div style="background: #4ecdc4; border: 1px solid #45b7aa;"></div>
+                            </div>
+                            <p style="margin-top: 10px; color: #4a5568; font-weight: bold;">Persegi Panjang: 5×3 = 15 satuan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Perbedaan Keliling dan Luas -->
+            <div style="background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%); border-radius: 20px; padding: 30px; color: white;">
+                <h3 style="font-size: 1.8rem; margin-bottom: 20px; text-align: center;">🤔 Perbedaan Keliling dan Luas</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                    <div style="background: rgba(255,255,255,0.2); border-radius: 15px; padding: 25px; backdrop-filter: blur(10px);">
+                        <h4 style="margin-bottom: 15px; text-align: center;">🔄 KELILING</h4>
+                        <ul style="line-height: 1.8; list-style: none; padding: 0;">
+                            <li>📏 Mengukur <strong>panjang garis tepi</strong></li>
+                            <li>🔄 Mengelilingi <strong>bagian luar</strong> bangun</li>
+                            <li>📐 Satuan: cm, m, km (panjang)</li>
+                            <li>🧮 Cara: Jumlahkan semua sisi</li>
+                            <li>💡 Contoh: Pagar mengelilingi taman</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: rgba(255,255,255,0.2); border-radius: 15px; padding: 25px; backdrop-filter: blur(10px);">
+                        <h4 style="margin-bottom: 15px; text-align: center;">📐 LUAS</h4>
+                        <ul style="line-height: 1.8; list-style: none; padding: 0;">
+                            <li>📏 Mengukur <strong>daerah dalam</strong></li>
+                            <li>🎯 Mengisi <strong>seluruh permukaan</strong></li>
+                            <li>📐 Satuan: cm², m², km² (persegi)</li>
+                            <li>🧮 Cara: Rumus khusus tiap bangun</li>
+                            <li>💡 Contoh: Keramik untuk lantai</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.2); border-radius: 15px; padding: 25px; margin-top: 25px; backdrop-filter: blur(10px); text-align: center;">
+                    <h4 style="margin-bottom: 15px;">🎯 Ingat Mudahnya!</h4>
+                    <div style="font-size: 1.2rem; line-height: 1.8;">
+                        <strong>KELILING</strong> = Jalan mengelilingi 🚶‍♂️<br>
+                        <strong>LUAS</strong> = Tempat untuk mengisi 🏠
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Pertemuan 1: Keliling -->
-        <section id="pertemuan1" class="content-section active">
+        <section id="pertemuan1" class="content-section">
             <h2 style="text-align: center; color: #4a5568; font-size: 2rem; margin-bottom: 30px;">
                 📐 Pertemuan 1: Mengukur Keliling Bangun Datar
             </h2>
@@ -987,5 +1210,5 @@
             }, 500);
         });
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99196c7783924b6d',t:'MTc2MDk3MjgzNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99197518a71b4b6d',t:'MTc2MDk3MzE4OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
