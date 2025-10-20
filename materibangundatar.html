@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keliling dan Luas Bangun Datar - Kelas 5 SD</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+            color: #333;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: slideDown 1s ease-out;
+        }
+
+        .header h1 {
+            color: #4a5568;
+            font-size: 2.5rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 1.2rem;
+            margin: 10px 0 0 0;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            background: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .tab-btn.active {
+            background: #4299e1;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(66, 153, 225, 0.3);
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .content-section {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .shapes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .shape-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            color: white;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shape-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .shape-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .shape-visual {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .square {
+            width: 100px;
+            height: 100px;
+            background: #ffd700;
+            border: 4px solid #ff6b6b;
+            border-radius: 10px;
+            margin: 10px auto;
+            position: relative;
+        }
+
+        .rectangle {
+            width: 120px;
+            height: 80px;
+            background: #4ecdc4;
+            border: 4px solid #45b7aa;
+            border-radius: 10px;
+            margin: 20px auto;
+        }
+
+        .triangle {
+            width: 0;
+            height: 0;
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+            border-bottom: 100px solid #ff9ff3;
+            margin: 10px auto;
+        }
+
+        .circle {
+            width: 100px;
+            height: 100px;
+            background: #54a0ff;
+            border-radius: 50%;
+            border: 4px solid #2e86de;
+            margin: 10px auto;
+        }
+
+        .formula-box {
+            background: rgba(255,255,255,0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 15px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .formula {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .interactive-area {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 3px dashed #4299e1;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .input-group label {
+            font-weight: bold;
+            color: #4a5568;
+            min-width: 100px;
+        }
+
+        .input-group input {
+            padding: 10px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            width: 100px;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+        }
+
+        .calculate-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 20px 10px;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2d3748;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quiz-section {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .quiz-question {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #744210;
+            margin-bottom: 20px;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .quiz-option {
+            background: white;
+            border: 3px solid #ed8936;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .quiz-option:hover {
+            background: #ed8936;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .quiz-option.correct {
+            background: #48bb78;
+            color: white;
+            border-color: #48bb78;
+        }
+
+        .quiz-option.wrong {
+            background: #f56565;
+            color: white;
+            border-color: #f56565;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .animated-shape {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .celebration {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            z-index: 1000;
+            animation: celebration 1s ease-out;
+        }
+
+        @keyframes celebration {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .progress-bar {
+            background: #e2e8f0;
+            border-radius: 10px;
+            height: 20px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #4299e1, #667eea);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .shapes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .input-group {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🔷 Keliling dan Luas Bangun Datar 🔷</h1>
+            <p>Media Pembelajaran Interaktif untuk Kelas 5 SD</p>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('pertemuan1')">📐 Pertemuan 1: Keliling</button>
+            <button class="tab-btn" onclick="showTab('pertemuan2')">📏 Pertemuan 2: Luas</button>
+            <button class="tab-btn" onclick="showTab('kuis')">🎯 Kuis Interaktif</button>
+        </nav>
+
+        <!-- Pertemuan 1: Keliling -->
+        <section id="pertemuan1" class="content-section active">
+            <h2 style="text-align: center; color: #4a5568; font-size: 2rem; margin-bottom: 30px;">
+                📐 Pertemuan 1: Mengukur Keliling Bangun Datar
+            </h2>
+            
+            <div class="shapes-grid">
+                <div class="shape-card" onclick="selectShape('persegi', 'keliling')">
+                    <h3>🟨 Persegi</h3>
+                    <div class="shape-visual">
+                        <div class="square animated-shape"></div>
+                    </div>
+                    <div class="formula-box">
+                        <div class="formula">Keliling = 4 × sisi</div>
+                    </div>
+                    <p>Semua sisi sama panjang!</p>
+                </div>
+
+                <div class="shape-card" onclick="selectShape('persegipanjang', 'keliling')">
+                    <h3>🟦 Persegi Panjang</h3>
+                    <div class="shape-visual">
+                        <div class="rectangle animated-shape"></div>
+                    </div>
+                    <div class="formula-box">
+                        <div class="formula">Keliling = 2 × (panjang + lebar)</div>
+                    </div>
+                    <p>Sisi berhadapan sama panjang!</p>
+                </div>
+
+                <div class="shape-card" onclick="selectShape('segitiga', 'keliling')">
+                    <h3>🔺 Segitiga</h3>
+                    <div class="shape-visual">
+                        <div class="triangle animated-shape"></div>
+                    </div>
+                    <div class="formula-box">
+                        <div class="formula">Keliling = sisi a + sisi b + sisi c</div>
+                    </div>
+                    <p>Jumlah semua sisi!</p>
+                </div>
+
+                <div class="shape-card" onclick="selectShape('lingkaran', 'keliling')">
+                    <h3>⭕ Lingkaran</h3>
+                    <div class="shape-visual">
+                        <div class="circle animated-shape"></div>
+                    </div>
+                    <div class="formula-box">
+                        <div class="formula">Keliling = 2 × π × r</div>
+                        <div style="font-size: 0.9rem; margin-top: 5px;">π ≈ 3,14</div>
+                    </div>
+                    <p>Keliling = 2πr atau πd!</p>
+                </div>
+            </div>
+
+            <div class="interactive-area" id="keliling-calculator">
+                <h3 style="text-align: center; color: #4a5568; margin-bottom: 20px;">
+                    🧮 Kalkulator Keliling
+                </h3>
+                <p style="text-align: center; color: #718096; margin-bottom: 20px;">
+                    Pilih bangun datar di atas untuk mulai menghitung!
+                </p>
+                <div id="keliling-inputs"></div>
+                <div class="result-box" id="keliling-result">
+                    Hasil perhitungan akan muncul di sini 📊
+                </div>
+            </div>
+        </section>
+
+        <!-- Pertemuan 2: Luas -->
+        <section id="pertemuan2" class="content-section">
+            <h2 style="text-align: center; color: #4a5568; font-size: 2rem; margin-bottom: 30px;">
+                📏 Pertemuan 2: Mengukur Luas Bangun Datar
+            </h2>
+            
+            <div class="shapes-grid">
+                <div class="shape-card" onclick="selectShape('persegi', 'luas')" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                    <h3>🟨 Persegi</h3>
+                    <div class="shape-visual">
+                        <div class="square animated-shape"></div>
+                    </div>
+                    <div class="formula-box">
+                        <div class="formula">Luas = sisi × sisi</div>
+                    </div>
+                    <p>Sisi dikali sisi!</p>
+                </div>
+
+                <div class="shape-card" onclick="selectShape('persegipanjang', 'luas')" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                    <h3>🟦 Persegi Panjang</h3>
+                    <div class="shape-visual">
+                        <div class="rectangle animated-shape"></div>
+                    </div>
+                    <div class="formula-box">
+                        <div class="formula">Luas = panjang × lebar</div>
+                    </div>
+                    <p>Panjang dikali lebar!</p>
+                </div>
+
+                <div class="shape-card" onclick="selectShape('segitiga', 'luas')" style="background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);">
+                    <h3>🔺 Segitiga</h3>
+                    <div class="shape-visual">
+                        <div class="triangle animated-shape"></div>
+                    </div>
+                    <div class="formula-box">
+                        <div class="formula">Luas = ½ × alas × tinggi</div>
+                    </div>
+                    <p>Setengah kali alas kali tinggi!</p>
+                </div>
+
+                <div class="shape-card" onclick="selectShape('lingkaran', 'luas')" style="background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);">
+                    <h3>⭕ Lingkaran</h3>
+                    <div class="shape-visual">
+                        <div class="circle animated-shape"></div>
+                    </div>
+                    <div class="formula-box">
+                        <div class="formula">Luas = π × r²</div>
+                        <div style="font-size: 0.9rem; margin-top: 5px;">π ≈ 3,14</div>
+                    </div>
+                    <p>Pi kali jari-jari kuadrat!</p>
+                </div>
+            </div>
+
+            <div class="interactive-area" id="luas-calculator">
+                <h3 style="text-align: center; color: #4a5568; margin-bottom: 20px;">
+                    🧮 Kalkulator Luas
+                </h3>
+                <p style="text-align: center; color: #718096; margin-bottom: 20px;">
+                    Pilih bangun datar di atas untuk mulai menghitung!
+                </p>
+                <div id="luas-inputs"></div>
+                <div class="result-box" id="luas-result">
+                    Hasil perhitungan akan muncul di sini 📊
+                </div>
+            </div>
+        </section>
+
+        <!-- Kuis -->
+        <section id="kuis" class="content-section">
+            <h2 style="text-align: center; color: #4a5568; font-size: 2rem; margin-bottom: 30px;">
+                🎯 Kuis Interaktif
+            </h2>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="quiz-progress"></div>
+            </div>
+            
+            <div class="quiz-section" id="quiz-container">
+                <div class="quiz-question" id="quiz-question">
+                    Memuat soal...
+                </div>
+                <div class="quiz-options" id="quiz-options">
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <div id="quiz-score" style="font-size: 1.2rem; font-weight: bold; color: #744210;">
+                        Skor: 0/0
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        let currentQuiz = 0;
+        let quizScore = 0;
+        let selectedShape = '';
+        let calculationType = '';
+
+        const quizData = [
+            {
+                question: "Sebuah persegi memiliki sisi 8 cm. Berapakah kelilingnya?",
+                options: ["24 cm", "32 cm", "64 cm", "16 cm"],
+                correct: 1,
+                explanation: "Keliling persegi = 4 × sisi = 4 × 8 = 32 cm"
+            },
+            {
+                question: "Luas persegi panjang dengan panjang 12 cm dan lebar 5 cm adalah...",
+                options: ["17 cm²", "34 cm²", "60 cm²", "120 cm²"],
+                correct: 2,
+                explanation: "Luas = panjang × lebar = 12 × 5 = 60 cm²"
+            },
+            {
+                question: "Keliling segitiga dengan sisi 6 cm, 8 cm, dan 10 cm adalah...",
+                options: ["24 cm", "48 cm", "14 cm", "30 cm"],
+                correct: 0,
+                explanation: "Keliling = 6 + 8 + 10 = 24 cm"
+            },
+            {
+                question: "Luas segitiga dengan alas 10 cm dan tinggi 6 cm adalah...",
+                options: ["60 cm²", "16 cm²", "30 cm²", "20 cm²"],
+                correct: 2,
+                explanation: "Luas = ½ × alas × tinggi = ½ × 10 × 6 = 30 cm²"
+            },
+            {
+                question: "Keliling lingkaran dengan jari-jari 7 cm adalah... (π = 22/7)",
+                options: ["22 cm", "44 cm", "154 cm", "49 cm"],
+                correct: 1,
+                explanation: "Keliling = 2πr = 2 × 22/7 × 7 = 44 cm"
+            }
+        ];
+
+        function showTab(tabName) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Initialize quiz if quiz tab is selected
+            if (tabName === 'kuis') {
+                initQuiz();
+            }
+        }
+
+        function selectShape(shape, type) {
+            selectedShape = shape;
+            calculationType = type;
+            
+            const inputsContainer = document.getElementById(type + '-inputs');
+            const resultContainer = document.getElementById(type + '-result');
+            
+            inputsContainer.innerHTML = '';
+            resultContainer.innerHTML = 'Masukkan nilai dan klik hitung! 🧮';
+            
+            let inputsHTML = '';
+            
+            if (shape === 'persegi') {
+                inputsHTML = `
+                    <div class="input-group">
+                        <label for="sisi">Sisi (cm):</label>
+                        <input type="number" id="sisi" placeholder="Masukkan panjang sisi" min="0" step="0.1">
+                    </div>
+                `;
+            } else if (shape === 'persegipanjang') {
+                inputsHTML = `
+                    <div class="input-group">
+                        <label for="panjang">Panjang (cm):</label>
+                        <input type="number" id="panjang" placeholder="Masukkan panjang" min="0" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label for="lebar">Lebar (cm):</label>
+                        <input type="number" id="lebar" placeholder="Masukkan lebar" min="0" step="0.1">
+                    </div>
+                `;
+            } else if (shape === 'segitiga') {
+                if (type === 'keliling') {
+                    inputsHTML = `
+                        <div class="input-group">
+                            <label for="sisi-a">Sisi A (cm):</label>
+                            <input type="number" id="sisi-a" placeholder="Sisi pertama" min="0" step="0.1">
+                        </div>
+                        <div class="input-group">
+                            <label for="sisi-b">Sisi B (cm):</label>
+                            <input type="number" id="sisi-b" placeholder="Sisi kedua" min="0" step="0.1">
+                        </div>
+                        <div class="input-group">
+                            <label for="sisi-c">Sisi C (cm):</label>
+                            <input type="number" id="sisi-c" placeholder="Sisi ketiga" min="0" step="0.1">
+                        </div>
+                    `;
+                } else {
+                    inputsHTML = `
+                        <div class="input-group">
+                            <label for="alas">Alas (cm):</label>
+                            <input type="number" id="alas" placeholder="Masukkan alas" min="0" step="0.1">
+                        </div>
+                        <div class="input-group">
+                            <label for="tinggi">Tinggi (cm):</label>
+                            <input type="number" id="tinggi" placeholder="Masukkan tinggi" min="0" step="0.1">
+                        </div>
+                    `;
+                }
+            } else if (shape === 'lingkaran') {
+                inputsHTML = `
+                    <div class="input-group">
+                        <label for="jari-jari">Jari-jari (cm):</label>
+                        <input type="number" id="jari-jari" placeholder="Masukkan jari-jari" min="0" step="0.1">
+                    </div>
+                `;
+            }
+            
+            inputsHTML += `
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="calculate-btn" onclick="calculate()">🧮 Hitung ${type.charAt(0).toUpperCase() + type.slice(1)}!</button>
+                </div>
+            `;
+            
+            inputsContainer.innerHTML = inputsHTML;
+            
+            // Add animation to the calculator
+            inputsContainer.style.animation = 'fadeIn 0.5s ease-in';
+        }
+
+        function calculate() {
+            const resultContainer = document.getElementById(calculationType + '-result');
+            let result = 0;
+            let formula = '';
+            let calculation = '';
+            
+            try {
+                if (selectedShape === 'persegi') {
+                    const sisi = parseFloat(document.getElementById('sisi').value);
+                    if (isNaN(sisi) || sisi <= 0) {
+                        throw new Error('Masukkan nilai sisi yang valid!');
+                    }
+                    
+                    if (calculationType === 'keliling') {
+                        result = 4 * sisi;
+                        formula = 'Keliling = 4 × sisi';
+                        calculation = `4 × ${sisi} = ${result}`;
+                    } else {
+                        result = sisi * sisi;
+                        formula = 'Luas = sisi × sisi';
+                        calculation = `${sisi} × ${sisi} = ${result}`;
+                    }
+                    
+                } else if (selectedShape === 'persegipanjang') {
+                    const panjang = parseFloat(document.getElementById('panjang').value);
+                    const lebar = parseFloat(document.getElementById('lebar').value);
+                    
+                    if (isNaN(panjang) || isNaN(lebar) || panjang <= 0 || lebar <= 0) {
+                        throw new Error('Masukkan nilai panjang dan lebar yang valid!');
+                    }
+                    
+                    if (calculationType === 'keliling') {
+                        result = 2 * (panjang + lebar);
+                        formula = 'Keliling = 2 × (panjang + lebar)';
+                        calculation = `2 × (${panjang} + ${lebar}) = 2 × ${panjang + lebar} = ${result}`;
+                    } else {
+                        result = panjang * lebar;
+                        formula = 'Luas = panjang × lebar';
+                        calculation = `${panjang} × ${lebar} = ${result}`;
+                    }
+                    
+                } else if (selectedShape === 'segitiga') {
+                    if (calculationType === 'keliling') {
+                        const sisiA = parseFloat(document.getElementById('sisi-a').value);
+                        const sisiB = parseFloat(document.getElementById('sisi-b').value);
+                        const sisiC = parseFloat(document.getElementById('sisi-c').value);
+                        
+                        if (isNaN(sisiA) || isNaN(sisiB) || isNaN(sisiC) || sisiA <= 0 || sisiB <= 0 || sisiC <= 0) {
+                            throw new Error('Masukkan nilai semua sisi yang valid!');
+                        }
+                        
+                        result = sisiA + sisiB + sisiC;
+                        formula = 'Keliling = sisi a + sisi b + sisi c';
+                        calculation = `${sisiA} + ${sisiB} + ${sisiC} = ${result}`;
+                    } else {
+                        const alas = parseFloat(document.getElementById('alas').value);
+                        const tinggi = parseFloat(document.getElementById('tinggi').value);
+                        
+                        if (isNaN(alas) || isNaN(tinggi) || alas <= 0 || tinggi <= 0) {
+                            throw new Error('Masukkan nilai alas dan tinggi yang valid!');
+                        }
+                        
+                        result = 0.5 * alas * tinggi;
+                        formula = 'Luas = ½ × alas × tinggi';
+                        calculation = `½ × ${alas} × ${tinggi} = ${result}`;
+                    }
+                    
+                } else if (selectedShape === 'lingkaran') {
+                    const jariJari = parseFloat(document.getElementById('jari-jari').value);
+                    
+                    if (isNaN(jariJari) || jariJari <= 0) {
+                        throw new Error('Masukkan nilai jari-jari yang valid!');
+                    }
+                    
+                    if (calculationType === 'keliling') {
+                        result = 2 * Math.PI * jariJari;
+                        formula = 'Keliling = 2 × π × r';
+                        calculation = `2 × 3,14 × ${jariJari} = ${result.toFixed(2)}`;
+                        result = parseFloat(result.toFixed(2));
+                    } else {
+                        result = Math.PI * jariJari * jariJari;
+                        formula = 'Luas = π × r²';
+                        calculation = `3,14 × ${jariJari}² = 3,14 × ${jariJari * jariJari} = ${result.toFixed(2)}`;
+                        result = parseFloat(result.toFixed(2));
+                    }
+                }
+                
+                const unit = calculationType === 'keliling' ? 'cm' : 'cm²';
+                
+                resultContainer.innerHTML = `
+                    <div style="animation: pulse 0.5s ease-in-out;">
+                        <div style="font-size: 1.1rem; margin-bottom: 10px;">📐 ${formula}</div>
+                        <div style="font-size: 1rem; margin-bottom: 15px; color: #4a5568;">🧮 ${calculation}</div>
+                        <div style="font-size: 1.4rem; color: #2d3748;">
+                            🎉 Hasil: <strong>${result} ${unit}</strong>
+                        </div>
+                    </div>
+                `;
+                
+                // Add celebration animation
+                showCelebration('🎉');
+                
+            } catch (error) {
+                resultContainer.innerHTML = `
+                    <div style="color: #e53e3e; animation: pulse 0.5s ease-in-out;">
+                        ⚠️ ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        function showCelebration(emoji) {
+            const celebration = document.createElement('div');
+            celebration.className = 'celebration';
+            celebration.textContent = emoji;
+            document.body.appendChild(celebration);
+            
+            setTimeout(() => {
+                document.body.removeChild(celebration);
+            }, 1000);
+        }
+
+        function initQuiz() {
+            currentQuiz = 0;
+            quizScore = 0;
+            updateQuizProgress();
+            showQuizQuestion();
+        }
+
+        function showQuizQuestion() {
+            if (currentQuiz >= quizData.length) {
+                showQuizResults();
+                return;
+            }
+            
+            const question = quizData[currentQuiz];
+            document.getElementById('quiz-question').innerHTML = `
+                <div style="font-size: 1.3rem; margin-bottom: 10px;">
+                    Soal ${currentQuiz + 1} dari ${quizData.length}
+                </div>
+                ${question.question}
+            `;
+            
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'quiz-option';
+                optionElement.textContent = option;
+                optionElement.onclick = () => selectQuizOption(index);
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            updateQuizScore();
+        }
+
+        function selectQuizOption(selectedIndex) {
+            const question = quizData[currentQuiz];
+            const options = document.querySelectorAll('.quiz-option');
+            
+            // Disable all options
+            options.forEach(option => {
+                option.style.pointerEvents = 'none';
+            });
+            
+            // Show correct/wrong answers
+            options.forEach((option, index) => {
+                if (index === question.correct) {
+                    option.classList.add('correct');
+                } else if (index === selectedIndex && index !== question.correct) {
+                    option.classList.add('wrong');
+                }
+            });
+            
+            // Update score
+            if (selectedIndex === question.correct) {
+                quizScore++;
+                showCelebration('🎉');
+            } else {
+                showCelebration('😅');
+            }
+            
+            // Show explanation
+            setTimeout(() => {
+                const questionContainer = document.getElementById('quiz-question');
+                questionContainer.innerHTML += `
+                    <div style="background: rgba(255,255,255,0.8); padding: 15px; border-radius: 10px; margin-top: 15px; font-size: 1rem;">
+                        <strong>💡 Penjelasan:</strong><br>
+                        ${question.explanation}
+                    </div>
+                `;
+                
+                // Add next button
+                setTimeout(() => {
+                    const nextBtn = document.createElement('button');
+                    nextBtn.className = 'calculate-btn';
+                    nextBtn.textContent = currentQuiz < quizData.length - 1 ? '➡️ Soal Berikutnya' : '🏁 Lihat Hasil';
+                    nextBtn.onclick = nextQuizQuestion;
+                    nextBtn.style.marginTop = '20px';
+                    questionContainer.appendChild(nextBtn);
+                }, 1000);
+            }, 1500);
+        }
+
+        function nextQuizQuestion() {
+            currentQuiz++;
+            updateQuizProgress();
+            showQuizQuestion();
+        }
+
+        function updateQuizProgress() {
+            const progress = (currentQuiz / quizData.length) * 100;
+            document.getElementById('quiz-progress').style.width = progress + '%';
+        }
+
+        function updateQuizScore() {
+            document.getElementById('quiz-score').textContent = `Skor: ${quizScore}/${currentQuiz}`;
+        }
+
+        function showQuizResults() {
+            const percentage = Math.round((quizScore / quizData.length) * 100);
+            let message = '';
+            let emoji = '';
+            
+            if (percentage >= 80) {
+                message = 'Luar biasa! Kamu sangat memahami materi ini! 🌟';
+                emoji = '🏆';
+            } else if (percentage >= 60) {
+                message = 'Bagus! Kamu sudah cukup memahami materi ini! 👍';
+                emoji = '🎉';
+            } else {
+                message = 'Tetap semangat! Mari belajar lagi untuk hasil yang lebih baik! 💪';
+                emoji = '📚';
+            }
+            
+            document.getElementById('quiz-container').innerHTML = `
+                <div style="text-align: center; padding: 40px;">
+                    <div style="font-size: 4rem; margin-bottom: 20px;">${emoji}</div>
+                    <h3 style="color: #744210; font-size: 2rem; margin-bottom: 20px;">Kuis Selesai!</h3>
+                    <div style="font-size: 1.5rem; margin-bottom: 20px; color: #2d3748;">
+                        Skor Akhir: <strong>${quizScore}/${quizData.length} (${percentage}%)</strong>
+                    </div>
+                    <div style="font-size: 1.2rem; margin-bottom: 30px; color: #4a5568;">
+                        ${message}
+                    </div>
+                    <button class="calculate-btn" onclick="initQuiz()" style="font-size: 1.2rem; padding: 20px 40px;">
+                        🔄 Ulangi Kuis
+                    </button>
+                </div>
+            `;
+            
+            showCelebration(emoji);
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add some initial animations
+            setTimeout(() => {
+                document.querySelectorAll('.shape-card').forEach((card, index) => {
+                    setTimeout(() => {
+                        card.style.animation = 'slideDown 0.5s ease-out';
+                    }, index * 100);
+                });
+            }, 500);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99196c7783924b6d',t:'MTc2MDk3MjgzNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
